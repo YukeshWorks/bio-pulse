@@ -129,7 +129,15 @@ function Footer() {
           </a>
         </div>
       </div>
-      <p className="border-t border-ink-600/40 py-4 text-center text-xs text-fg-subtle">Data and records belong to their respective publishers. BioPulse links to originals and does not republish full text.</p>
+      <div className="border-t border-ink-600/40 px-4 py-4 text-center text-xs text-fg-subtle">
+        <p>
+          Made by{' '}
+          <a href="https://yukeshworks.github.io/yukesh-works/" target="_blank" rel="noopener" className="font-medium text-fg-muted underline decoration-ink-500 underline-offset-2 hover:text-fg">
+            Yukesh Kumar · YukeshWorks ↗
+          </a>
+        </p>
+        <p className="mt-1">Data and records belong to their respective publishers. BioPulse links to originals and does not republish full text.</p>
+      </div>
     </footer>
   );
 }
