@@ -155,3 +155,13 @@ describe('RSS feed', () => {
     expect(xml).not.toContain('<b>study</b>');
   });
 });
+
+describe('creator credit', () => {
+  it('links the footer to the YukeshWorks portfolio', async () => {
+    const { Layout } = await import('../src/components/Layout');
+    wrap(<Layout>content</Layout>);
+    const a = screen.getByRole('link', { name: /Yukesh Kumar · YukeshWorks/ });
+    expect(a.getAttribute('href')).toBe('https://yukeshworks.github.io/yukesh-works/');
+    expect(a.getAttribute('target')).toBe('_blank');
+  });
+});

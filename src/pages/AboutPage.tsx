@@ -171,6 +171,17 @@ export function AboutPage() {
           </ul>
         </Section>
 
+        <Section id="creator" title="Who made this">
+          <p>
+            BioPulse is built and run by Yukesh Kumar as an independent, free project. More of his work — software, creative experiments and biotechnology projects — is on his portfolio,{' '}
+            <a className="link" href="https://yukeshworks.github.io/yukesh-works/" target="_blank" rel="noopener">
+              YukeshWorks
+            </a>
+            .
+          </p>
+          <p className="text-fg-subtle">Found a problem or a wrong label? Feedback is welcome through the portfolio’s contact links.</p>
+        </Section>
+
         <Section title="Known limitations">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Keyword classification can still mis-file records or miss relevant ones; each card shows its matched terms and confidence so you can judge.</li>
