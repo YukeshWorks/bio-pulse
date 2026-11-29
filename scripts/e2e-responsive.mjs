@@ -55,6 +55,7 @@ async function mockCompoundApis(page) {
     if (u.includes('/property/')) return json({ PropertyTable: { Properties: [{ CID: 2519, Title: 'Caffeine', MolecularFormula: 'C8H10N4O2', MolecularWeight: '194.19', InChIKey: CAF }] } });
     if (u.includes('/description/')) return json({ InformationList: { Information: [{ Description: 'TEST description of caffeine for layout checks.', DescriptionSourceName: 'Test' }] } });
     if (u.includes('/synonyms/')) return json({ InformationList: { Information: [{ Synonym: ['Caffeine', 'Guaranine'] }] } });
+    if (u.includes('pug_view/data')) return json({ Record: { Section: [{ TOCHeading: 'Use and Manufacturing', Section: [{ TOCHeading: 'Uses', Information: [{ ReferenceNumber: 1, Value: { StringWithMarkup: [{ String: 'TEST use: occurs in tea leaves and coffee beans.' }] } }], Section: [{ TOCHeading: 'Use Classification', Information: [{ ReferenceNumber: 1, Value: { StringWithMarkup: [{ String: 'Food additives -> Flavouring agent' }] } }] }] }] }], Reference: [{ ReferenceNumber: 1, SourceName: 'TEST Source' }] } });
     if (u.includes('pug_view/categories')) return json({ SourceCategories: { Categories: [{ Category: 'Chemical Vendors', Sources: [{ SourceName: 'TEST Vendor', SourceRecordURL: 'https://vendor.example.com/x' }] }] } });
     if (u.includes('list=search')) return json({ query: { search: [{ title: 'Q100' }] } });
     if (u.includes('action=wbgetclaims')) {

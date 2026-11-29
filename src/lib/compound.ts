@@ -510,3 +510,245 @@ export async function getInatInfo(scientificName: string, f: Fetcher = fetch): P
 
 /** Capitalise only the first letter of a common name ("tea plant" -> "Tea plant"). */
 export const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---------------- Typo-tolerant search ----------------
+// PubChem autocomplete only matches prefixes ("curcmin" gives "Curacin C"), so suggestions combine
+// three sources: an instant local fuzzy match over well-known compounds, NCBI's spelling corrector
+// for PubChem (ESpell, verified live: "curcmin" -> "curcumin") and PubChem autocomplete.
+
+/** Well-known, non-controlled compounds people often search for (matched locally, instantly). */
+export const COMMON_COMPOUNDS = [
+  ...new Set([
+    ...BROWSE_CATEGORIES.flatMap((c) => c.examples),
+    'Aspirin', 'Paracetamol', 'Ibuprofen', 'Glucose', 'Fructose', 'Sucrose', 'Lactose', 'Ethanol', 'Citric acid',
+    'Nicotine', 'Capsaicin', 'Allicin', 'Gingerol', 'Thymol', 'Carvacrol', 'Camphor', 'Eucalyptol', 'Citral',
+    'Anethole', 'Coumarin', 'Berberine', 'Ellagic acid', 'Gallic acid', 'Ferulic acid', 'Chlorogenic acid',
+    'Caffeic acid', 'Rutin', 'Hesperidin', 'Naringenin', 'Apigenin', 'Luteolin', 'Kaempferol', 'Catechin',
+    'Genistein', 'Daidzein', 'Lutein', 'Zeaxanthin', 'Anthocyanin', 'Cyanidin', 'Betanin', 'Tocopherol',
+    'Thiamine', 'Niacin', 'Pyridoxine', 'Folic acid', 'Cyanocobalamin', 'Biotin', 'Pantothenic acid',
+    'Phylloquinone', 'Ubiquinone', 'Glutathione', 'Creatine', 'Carnitine', 'Glycine', 'Glutamic acid',
+    'Tryptophan', 'Tyrosine', 'Serotonin', 'Dopamine', 'Adrenaline', 'Histamine', 'Insulin', 'Cholesterol',
+    'Testosterone', 'Estradiol', 'Progesterone', 'Cortisol', 'Lecithin', 'Pectin', 'Cellulose', 'Chitin',
+    'Inulin', 'Xylitol', 'Stevioside', 'Glycyrrhizin', 'Saponin', 'Tannic acid', 'Lignin', 'Ginsenoside',
+    'Withaferin A', 'Andrographolide', 'Azadirachtin', 'Nimbin', 'Pyrethrin', 'Rotenone', 'Digoxin',
+    'Atropine', 'Colchicine', 'Vincristine', 'Vinblastine', 'Camptothecin', 'Podophyllotoxin', 'Galantamine',
+    'Huperzine A', 'Reserpine', 'Theophylline', 'Arecoline', 'Solanine', 'Tomatine', 'Sulforaphane',
+    'Indole-3-carbinol', 'Docosahexaenoic acid', 'Eicosapentaenoic acid', 'Linoleic acid',
+    'Oleic acid', 'Palmitic acid', 'Lauric acid', 'Hyaluronic acid', 'Collagen', 'Keratin', 'Chondroitin',
+    'Glucosamine', 'Lysine', 'Arginine', 'Citrulline', 'Spermidine', 'Nattokinase', 'Bromelain', 'Papain',
+    'Streptomycin', 'Tetracycline', 'Erythromycin', 'Vancomycin', 'Amoxicillin', 'Rapamycin', 'Lovastatin',
+    'Metformin', 'Ivermectin', 'Avermectin', 'Chloroquine', 'Hydroxychloroquine', 'Menthone', 'Pinene',
+    'Myrcene', 'Caryophyllene', 'Humulene', 'Farnesene', 'Bisabolol', 'Chamazulene', 'Santalol', 'Vetiverol',
+    'Benzaldehyde', 'Acetic acid', 'Lactic acid', 'Malic acid', 'Tartaric acid', 'Oxalic acid', 'Sorbitol',
+    'Mannitol', 'Trehalose', 'Maltose', 'Starch', 'Agar', 'Alginic acid', 'Carrageenan',     'Phycocyanin', 'Chlorophyll b', 'Bixin', 'Crocin', 'Safranal', 'Carminic acid', 'Indigo', 'Juglone',
+    'Lawsone', 'Emodin', 'Aloin', 'Hypericin', 'Silymarin', 'Silibinin', 'Baicalin', 'Honokiol', 'Magnolol',
+    'Shikonin', 'Tanshinone', 'Ginkgolide', 'Bilobalide', 'Forskolin', 'Boswellic acid', 'Ursolic acid',
+    'Oleanolic acid', 'Betulin', 'Betulinic acid', 'Lupeol', 'Beta-sitosterol', 'Stigmasterol', 'Ergosterol',
+    'Astragaloside', 'Hordenine', 'Tyramine', 'Octopamine', 'Synephrine', 'Paraxanthine',
+  ]),
+]
+  .filter((n) => !matchRestrictedName(n))
+  .sort();
+
+const fold = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+
+/** Damerau-Levenshtein (optimal string alignment) distance, stopping early past `max`. */
+export function editDistance(a: string, b: string, max = 4): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let rowMin = Infinity;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      rowMin = Math.min(rowMin, d[i][j]);
+    }
+    if (rowMin > max) return max + 1;
+  }
+  return d[a.length][b.length];
+}
+
+/**
+ * Closest well-known compounds to what was typed, best first. A word counts as close when the
+ * typing errors are small for its length (1 for short words, up to 3 for long ones), comparing
+ * against the whole name and against a same-length start of it (so "curcum" finds Curcumin).
+ */
+export function fuzzyCompounds(q: string, limit = 5, names: string[] = COMMON_COMPOUNDS): string[] {
+  const t = fold(q);
+  if (t.length < 3) return [];
+  const allowed = t.length <= 4 ? 1 : t.length <= 7 ? 2 : 3;
+  const scored: { name: string; score: number }[] = [];
+  for (const name of names) {
+    const n = fold(name);
+    if (n === t) {
+      scored.push({ name, score: -1 });
+      continue;
+    }
+    const whole = editDistance(t, n, allowed);
+    const prefix = n.length > t.length ? editDistance(t, n.slice(0, t.length), allowed) + 0.5 : Infinity;
+    const score = Math.min(whole, prefix);
+    if (score <= allowed) scored.push({ name, score });
+  }
+  return scored.sort((a, b) => a.score - b.score || a.name.length - b.name.length).slice(0, limit).map((s) => s.name);
+}
+
+/** NCBI ESpell spelling correction for PubChem compound names; undefined when nothing changes. */
+export async function spellCorrect(q: string, f: Fetcher = fetch, signal?: AbortSignal): Promise<string | undefined> {
+  const term = q.trim();
+  if (term.length < 3) return undefined;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  const onAbort = () => ctrl.abort();
+  signal?.addEventListener('abort', onAbort);
+  try {
+    const res = await f(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/espell.fcgi?db=pccompound&term=${encodeURIComponent(term)}`, { signal: ctrl.signal });
+    if (!res.ok) return undefined;
+    return mapSpell(await res.text(), term);
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
+  }
+}
+
+export function mapSpell(xml: string, original: string): string | undefined {
+  const m = /<CorrectedQuery>([^<]{1,120})<\/CorrectedQuery>/.exec(xml);
+  const c = m?.[1]?.replace(/&amp;/g, '&').trim();
+  return c && fold(c) !== fold(original) ? c : undefined;
+}
+
+export interface Suggestions {
+  /** Spelling correction of the whole query, when the typed name looks misspelt. */
+  corrected?: string;
+  names: string[];
+}
+
+/** Suggestions for the search box: correction first, then PubChem matches, then local fuzzy matches. */
+export async function suggestCompounds(q: string, f: Fetcher = fetch, signal?: AbortSignal): Promise<Suggestions> {
+  const v = q.trim();
+  if (v.length < 2) return { names: [] };
+  const local = fuzzyCompounds(v);
+  const [prefix, corrected] = await Promise.all([autocomplete(v, f, signal).catch(() => [] as string[]), spellCorrect(v, f, signal)]);
+  const fromCorrection = corrected ? await autocomplete(corrected, f, signal).catch(() => [] as string[]) : [];
+  const exactLocal = local.find((n) => fold(n) === fold(v));
+  // A clear local match beats an unrelated PubChem prefix hit ("curcmin" -> Curcumin, not "Curacin C").
+  const localFix = !corrected && !exactLocal && local.length && !prefix.some((p) => fold(p).startsWith(fold(v))) ? local[0] : undefined;
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const n of [...(corrected ? [corrected] : []), ...fromCorrection, ...local, ...prefix]) {
+    const k = fold(n);
+    if (!k || seen.has(k) || k === fold(v)) continue;
+    seen.add(k);
+    names.push(n);
+  }
+  return { corrected: corrected ?? localFix, names: names.slice(0, 8) };
+}
+
+/**
+ * Look a name up; if PubChem has nothing, try the spelling correction and then the closest
+ * well-known compound, so a misspelt search still lands on the right page.
+ */
+export async function resolveCompound(name: string, f: Fetcher = fetch, signal?: AbortSignal): Promise<{ identity: CompoundIdentity | null; correctedFrom?: string }> {
+  const direct = await lookupCompound(name, f, signal);
+  if (direct) return { identity: direct };
+  const tries = [await spellCorrect(name, f, signal), fuzzyCompounds(name, 1)[0]].filter((x): x is string => Boolean(x) && fold(x!) !== fold(name));
+  for (const t of [...new Set(tries)]) {
+    const hit = await lookupCompound(t, f, signal).catch(() => null);
+    if (hit) return { identity: hit, correctedFrom: name };
+  }
+  return { identity: null };
+}
+
+// ---------------- Availability (PubChem "Uses") ----------------
+
+export interface UseFact {
+  text: string;
+  source: string;
+  url?: string;
+}
+export interface Availability {
+  /** Plain statements on where it occurs and what it is used in, each with its source. */
+  facts: UseFact[];
+  /** Use categories, e.g. "Cosmetics → Cosmetic colorant", from official classification lists. */
+  categories: string[];
+  /** Kinds of household products it appears in (Consumer Product Information Database). */
+  products: string[];
+}
+
+const tidyCase = (w: string) => (/^[A-Z0-9 ]+$/.test(w) && w.length > 3 ? w.charAt(0) + w.slice(1).toLowerCase() : w);
+
+/** "Flavouring Agent -> FLAVOURING_AGENTFood Additives -> COLOUR -> JECFA Functional Classes" -> "Flavouring Agent → Food Additives → Colour". */
+export function cleanCategory(raw: string): string {
+  return raw
+    .split(/\s*->\s*/)
+    .map((seg) => seg.replace(/\b[A-Z0-9]+(?:_[A-Z0-9]+)+(?=[A-Z][a-z]|\b)/g, '').trim())
+    .filter((seg) => seg && !/JECFA|functional class|^S\d+\b|inventory/i.test(seg))
+    .map(tidyCase)
+    .slice(0, 3)
+    .join(' → ');
+}
+
+/**
+ * Read PubChem's "Uses" section and its subsections only. Manufacturing and method sections are
+ * never read, so no production steps can appear.
+ */
+export function mapAvailability(j: any): Availability {
+  const refs = new Map<number, { name: string; url?: string }>();
+  for (const r of arr(j?.Record?.Reference)) {
+    const url = typeof r?.URL === 'string' && /^https:\/\//.test(r.URL) ? r.URL : undefined;
+    refs.set(Number(r?.ReferenceNumber), { name: String(r?.SourceName ?? 'PubChem'), url });
+  }
+  const facts: UseFact[] = [];
+  const categories: string[] = [];
+  const products: string[] = [];
+  const seen = new Set<string>();
+  const walk = (sections: any[]) => {
+    for (const s of sections) {
+      const heading = String(s?.TOCHeading ?? '');
+      if (/method|synthes|production|formulation|impurit/i.test(heading) || (/manufactur/i.test(heading) && !/^use and manufacturing$/i.test(heading))) continue;
+      const kind = /classification/i.test(heading) ? 'class' : /household|consumer product/i.test(heading) ? 'product' : /^uses$|consumer uses|industry uses|sources/i.test(heading) ? 'use' : null;
+      for (const info of kind ? arr(s?.Information) : []) {
+        const ref = refs.get(Number(info?.ReferenceNumber));
+        for (const m of arr(info?.Value?.StringWithMarkup)) {
+          const raw = String(m?.String ?? '').replace(/\s+/g, ' ').trim();
+          if (kind === 'product') {
+            const item = raw.replace(/^[•\-*]\s*/, '');
+            if (raw !== item && item && !products.includes(item)) products.push(item);
+            continue;
+          }
+          if (kind === 'class') {
+            const chain = cleanCategory(raw);
+            if (chain && !categories.includes(chain)) categories.push(chain);
+            continue;
+          }
+          const text = raw.replace(/\[[^\]]{1,60}\]/g, '').replace(/\s+([;,.])/g, '$1').replace(/\s{2,}/g, ' ').replace(/[;\s]+$/, '').trim();
+          if (text.length < 4 || text.length > 420 || /^for more|please visit|labels? match|^cir ingredient/i.test(text)) continue;
+          const k = fold(text);
+          if (seen.has(k)) continue;
+          seen.add(k);
+          facts.push({ text, source: ref?.name ?? 'PubChem', url: ref?.url });
+        }
+      }
+      walk(arr(s?.Section));
+    }
+  };
+  walk(arr(j?.Record?.Section));
+  return { facts: facts.slice(0, 8), categories: categories.slice(0, 12), products: products.slice(0, 12) };
+}
+
+export async function getAvailability(cid: number, f: Fetcher = fetch, signal?: AbortSignal): Promise<Availability> {
+  try {
+    return mapAvailability(await getJson(f, `https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/${cid}/JSON?heading=Uses`, signal));
+  } catch (e) {
+    if (e instanceof Error && e.message === 'not-found') return { facts: [], categories: [], products: [] };
+    throw e;
+  }
+}
+
+/** Short headline groups from use categories ("Cosmetics → Skin conditioning" -> "Cosmetics"). */
+export function areasOf(a: Availability): string[] {
+  return [...new Set(a.categories.map((c) => c.split(' → ')[0]))].slice(0, 6);
+}

@@ -2,8 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   assessRestriction,
-  autocomplete,
+  fuzzyCompounds,
+  getAvailability,
   getInatInfo,
+  resolveCompound,
+  suggestCompounds,
+  areasOf,
+  type Availability,
+  type Suggestions,
   sentenceCase,
   type InatInfo,
   cached,
@@ -15,7 +21,6 @@ import {
   getOrganisms,
   getSynonyms,
   indiaStatus,
-  lookupCompound,
   OBTAINING_OVERVIEW,
   type CompoundIdentity,
   type Description,
@@ -65,23 +70,33 @@ const Failed = ({ what }: { what: string }) => <p className="text-sm text-ev-pre
 function CompoundSearch({ initial, big = false }: { initial: string; big?: boolean }) {
   const [, setParams] = useSearchParams();
   const [value, setValue] = useState(initial);
-  const [sugs, setSugs] = useState<string[]>([]);
+  const [sug, setSug] = useState<Suggestions>({ names: [] });
   const [active, setActive] = useState(-1);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const latest = useRef('');
   useEffect(() => setValue(initial), [initial]);
+  // The correction (if any) is the first row, so arrow keys and Enter treat it like any suggestion.
+  const sugs = sug.corrected ? [sug.corrected, ...sug.names.filter((n) => n !== sug.corrected)] : sug.names;
 
   const go = (q: string) => {
     const v = q.trim();
-    setSugs([]);
+    setSug({ names: [] });
+    latest.current = '';
     if (v) setParams({ q: v });
   };
   const onChange = (v: string) => {
     setValue(v);
     setActive(-1);
     clearTimeout(timer.current);
-    if (v.trim().length < 2) return setSugs([]);
+    latest.current = v;
+    if (v.trim().length < 2) return setSug({ names: [] });
+    // Instant local matches (typo-tolerant), then the full list from PubChem and NCBI's spell-checker.
+    setSug({ names: fuzzyCompounds(v) });
     timer.current = setTimeout(() => {
-      autocomplete(v).then(setSugs, () => setSugs([]));
+      suggestCompounds(v).then(
+        (r) => latest.current === v && setSug(r),
+        () => undefined,
+      );
     }, 250);
   };
 
@@ -113,7 +128,7 @@ function CompoundSearch({ initial, big = false }: { initial: string; big?: boole
               } else if (e.key === 'ArrowUp') {
                 e.preventDefault();
                 setActive((a) => Math.max(-1, a - 1));
-              } else if (e.key === 'Escape') setSugs([]);
+              } else if (e.key === 'Escape') setSug({ names: [] });
             }}
             aria-autocomplete="list"
             aria-controls="compound-suggestions"
@@ -127,7 +142,15 @@ function CompoundSearch({ initial, big = false }: { initial: string; big?: boole
               {sugs.map((s, i) => (
                 <li key={s} role="option" aria-selected={i === active}>
                   <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => go(s)} className={`block w-full px-4 py-2.5 text-left text-sm ${i === active ? 'bg-ink-700 text-fg' : 'text-fg-muted hover:bg-ink-700 hover:text-fg'}`}>
-                    {s}
+                    {i === 0 && sug.corrected ? (
+                      <>
+                        <span className="text-fg-subtle">Did you mean </span>
+                        <strong className="text-accent">{s}</strong>
+                        <span className="text-fg-subtle">?</span>
+                      </>
+                    ) : (
+                      s
+                    )}
                   </button>
                 </li>
               ))}
@@ -382,7 +405,11 @@ function Suppliers({ suppliers, show, restricted, unverified, name }: { supplier
 
 function DidYouMean({ q }: { q: string }) {
   const [, setParams] = useSearchParams();
-  const sugs = useLoad(() => autocomplete(q.slice(0, Math.max(3, q.length - 2))), [q]);
+  const sugs = useLoad(async () => {
+    const r = await suggestCompounds(q);
+    const names = r.corrected ? [r.corrected, ...r.names] : r.names;
+    return [...new Set(names)];
+  }, [q]);
   if (sugs.state !== 'ok' || !sugs.data.length) return null;
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -396,14 +423,136 @@ function DidYouMean({ q }: { q: string }) {
   );
 }
 
+function Tile({ label, value, hint, tone = 'default' }: { label: string; value: ReactNode; hint?: ReactNode; tone?: 'default' | 'good' | 'warn' }) {
+  const toneCls = tone === 'good' ? 'border-accent/40' : tone === 'warn' ? 'border-ev-reg/50' : 'border-ink-600';
+  return (
+    <div className={`rounded-xl border ${toneCls} bg-ink-850 p-4`}>
+      <p className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">{label}</p>
+      <div className="mt-1 text-[15px] font-medium text-fg">{value}</div>
+      {hint && <p className="mt-1 text-xs text-fg-subtle">{hint}</p>}
+    </div>
+  );
+}
+
+function AvailabilityView({
+  name,
+  avail,
+  orgCount,
+  legal,
+  restriction,
+  supplierCount,
+}: {
+  name: string;
+  avail: Load<Availability>;
+  orgCount: number | null;
+  legal: LegalStatus[] | null | undefined;
+  restriction: ReturnType<typeof assessRestriction> | null;
+  supplierCount: number | null | undefined;
+}) {
+  const a = avail.state === 'ok' ? avail.data : null;
+  const areas = a ? areasOf(a) : [];
+  const india = legal ? indiaStatus(legal) : [];
+  const restricted = Boolean(restriction?.restricted);
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Tile
+          label="In nature"
+          value={orgCount === null ? <span className="skeleton inline-block h-4 w-24 rounded" /> : orgCount ? `${orgCount} living thing${orgCount === 1 ? '' : 's'}` : 'Not recorded'}
+          hint={orgCount ? 'See the photos below' : orgCount === 0 ? 'Probably made synthetically, or not yet recorded' : undefined}
+          tone={orgCount ? 'good' : 'default'}
+        />
+        <Tile
+          label="Used in"
+          value={avail.state === 'loading' ? <span className="skeleton inline-block h-4 w-28 rounded" /> : areas.length ? areas.slice(0, 3).join(', ') : a?.products.length ? 'Household products' : 'No listed uses'}
+          hint={areas.length > 3 ? `+${areas.length - 3} more below` : undefined}
+        />
+        <Tile
+          label="Research suppliers"
+          value={
+            restricted ? 'Not shown' : restriction?.unverified ? 'Hidden for now' : supplierCount === undefined || restriction === null ? <span className="skeleton inline-block h-4 w-16 rounded" /> : supplierCount === null ? 'Unknown' : supplierCount ? `${supplierCount}${supplierCount >= 40 ? '+' : ''} listed` : 'None listed'
+          }
+          hint={restricted ? 'Controlled — see the warning above' : supplierCount ? 'Laboratory-grade, see below' : undefined}
+          tone={restricted ? 'warn' : 'default'}
+        />
+        <Tile
+          label="India"
+          value={legal === undefined ? <span className="skeleton inline-block h-4 w-24 rounded" /> : india.length ? india[0].status : restricted ? 'Treat as illegal' : 'No drug-control record'}
+          hint={legal === undefined ? undefined : india.length || restricted ? 'See “Is it legal?” below' : 'Not a listed drug in the open data'}
+          tone={restricted ? 'warn' : 'default'}
+        />
+      </div>
+
+      {avail.state === 'loading' && <Skeleton h="h-20" />}
+      {avail.state === 'error' && <Failed what="uses and availability" />}
+      {a && (
+        <>
+          {a.facts.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-fg">Where it occurs and what it is used for</h3>
+              <ul className="mt-2 space-y-2">
+                {a.facts.map((f) => (
+                  <li key={f.text} className="rounded-lg border border-ink-600/70 px-3.5 py-2.5 text-sm leading-relaxed text-fg-muted">
+                    {f.text}{' '}
+                    <span className="text-xs text-fg-subtle">
+                      —{' '}
+                      {f.url ? (
+                        <a href={f.url} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+                          {f.source}
+                        </a>
+                      ) : (
+                        f.source
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {a.categories.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-fg">Official use categories</h3>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {a.categories.map((c) => (
+                  <li key={c} className="chip">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {a.products.length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold text-fg">Found in household products</h3>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {a.products.map((c) => (
+                  <li key={c} className="chip">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!a.facts.length && !a.categories.length && !a.products.length && <p className="text-sm text-fg-muted">PubChem has no recorded uses or product listings for {name} yet.</p>}
+          <p className="text-xs text-fg-subtle">
+            From PubChem’s “Uses” records (Merck Index, HSDB, EU and WHO/FAO food-additive lists, cosmetic inventories and the US consumer-product database). Availability differs by country; this is not advice to buy or use it.
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Result({ q }: { q: string }) {
-  const id = useLoad(() => cached(`id:${q}`, () => lookupCompound(q)), [q]);
-  const ident: CompoundIdentity | null = id.state === 'ok' ? id.data : null;
+  const id = useLoad(() => cached(`resolve:${q}`, () => resolveCompound(q)), [q]);
+  const ident: CompoundIdentity | null = id.state === 'ok' ? id.data.identity : null;
+  const correctedFrom = id.state === 'ok' ? id.data.correctedFrom : undefined;
   const cid = ident?.cid;
   const key = ident?.inchikey;
   const desc = useLoad<Description[]>(cid ? () => cached(`desc:${cid}`, () => getDescriptions(cid)) : null, [cid]);
   const syn = useLoad<string[]>(cid ? () => cached(`syn:${cid}`, () => getSynonyms(cid)) : null, [cid]);
   const cats = useLoad(cid ? () => cached(`cats:${cid}`, () => getCategories(cid)) : null, [cid]);
+  const avail = useLoad<Availability>(cid ? () => cached(`uses:${cid}`, () => getAvailability(cid)) : null, [cid]);
   const facts = useLoad(key ? () => cached(`facts:${key}`, () => getFacts(key)) : null, [key]);
   const orgs = useLoad<Organism[]>(key ? () => cached(`orgs:${key}`, () => getOrganisms(key)) : null, [key]);
   // Groups learned from iNaturalist (for organisms Wikidata could not place) update counts and tabs.
@@ -445,6 +594,11 @@ function Result({ q }: { q: string }) {
 
   return (
     <div className="space-y-5">
+      {correctedFrom && (
+        <p className="rounded-xl border border-accent/30 bg-accent/10 px-4 py-2.5 text-sm text-fg-muted" role="status">
+          Showing results for <strong className="text-fg">{name}</strong>. No exact match for “{correctedFrom}”, so BioPulse corrected the spelling.
+        </p>
+      )}
       {/* Overview */}
       <section className="card overflow-hidden p-5 sm:p-6" aria-labelledby="compound-title">
         <div className="flex flex-col gap-5 sm:flex-row">
@@ -516,6 +670,17 @@ function Result({ q }: { q: string }) {
           </ul>
         </div>
       )}
+
+      <Section id="availability-title" title={`Where you can find ${name}`} subtitle="Availability at a glance: nature, everyday products, labs and the law.">
+        <AvailabilityView
+          name={name}
+          avail={avail}
+          orgCount={orgCount}
+          legal={legal}
+          restriction={restriction}
+          supplierCount={cats.state === 'ok' ? cats.data.suppliers.length : cats.state === 'error' ? null : undefined}
+        />
+      </Section>
 
       <Section id="organisms-title" title={`Where ${name} is found in nature`} subtitle="Plants, animals, fungi and microbes in which it has been detected.">
         <Organisms load={key ? orgsEff : { state: 'ok', data: [] }} name={name} onKingdom={onKingdom} />
