@@ -1,7 +1,36 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T09:04:27.386Z",
+  "updatedAt": "2026-11-29T08:59:12.567Z",
   "days": [
+    {
+      "date": "2026-11-29",
+      "total": 131,
+      "byEvidence": {
+        "PEER-REVIEWED": 98,
+        "PREPRINT": 33
+      },
+      "byCategory": {
+        "stem-cells-regenerative": 16,
+        "biomaterials-nanobiotech": 17,
+        "environmental-biotech": 4,
+        "bioinformatics": 11,
+        "molecular-biology": 12,
+        "protein-engineering": 4,
+        "microbiology": 19,
+        "crispr-genetic-engineering": 5,
+        "immunotechnology": 17,
+        "food-biotech": 7,
+        "vaccines-diagnostics": 4,
+        "biosensors": 3,
+        "industrial-biotech": 4,
+        "pharma-biotech": 2,
+        "ai-drug-discovery": 3,
+        "bioprocess-engineering": 1,
+        "marine-biotech": 1,
+        "synthetic-biology": 1
+      },
+      "briefing": "Today's top biotech story is “NOS3 Overexpression Enhances the Protective Effects of iPSCs and their Exosomes…”, a peer-reviewed study, one of 131 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-11-28",
       "total": 195,
