@@ -33,12 +33,15 @@ function serve(dataDir) {
   });
 }
 
-/** Synthetic responses for the four live-search APIs (no real network in tests). */
+/** Synthetic responses for the live-search APIs (no real network in tests). */
 const LIVE = {
   'www.ebi.ac.uk': { resultList: { result: [{ id: '99100001', source: 'MED', pmid: '99100001', doi: '10.5555/live.1', title: 'TEST CRISPR base editing in vivo', journalTitle: 'Test Journal', firstPublicationDate: '2026-11-10' }, { id: 'PPR900001', source: 'PPR', title: 'TEST preprint on base editing', firstPublicationDate: '2026-11-12' }] } },
   esearch: { esearchresult: { idlist: ['99100002'] } },
   esummary: { result: { uids: ['99100002'], '99100002': { title: 'TEST PubMed article', sortpubdate: '2026/11/11 00:00', pubtype: ['Journal Article'], authors: [], articleids: [] } } },
   'clinicaltrials.gov': { studies: [{ protocolSection: { identificationModule: { nctId: 'NCT09999911', briefTitle: 'TEST base editing trial' }, statusModule: { overallStatus: 'RECRUITING' } } }] },
+  'api.crossref.org': { message: { 'total-results': 1, items: [{ DOI: '10.5555/live.cr', title: ['TEST Crossref article'], type: 'journal-article', issued: { 'date-parts': [[2026, 11, 2]] } }] } },
+  'doaj.org': { total: 1, results: [{ id: '0123456789abcdef0123456789abcdef', bibjson: { title: 'TEST open-access article', year: '2026', identifier: [] } }] },
+  'api.fda.gov': { meta: { results: { total: 1 } }, results: [{ set_id: '00cc94fa-23b7-4148-87a3-669111267522', effective_time: '20250904', openfda: { brand_name: ['TEST label'], generic_name: ['CAFFEINE'] } }] },
   'api.openalex.org': { results: [{ id: 'https://openalex.org/W9990002', display_name: 'TEST OpenAlex article', type: 'article', primary_location: { source: { type: 'journal' } } }] },
 };
 /** Synthetic PubChem + Wikidata responses for the compound explorer. */
@@ -55,6 +58,7 @@ async function mockCompoundApis(page) {
     if (u.includes('/property/')) return json({ PropertyTable: { Properties: [{ CID: 2519, Title: 'Caffeine', MolecularFormula: 'C8H10N4O2', MolecularWeight: '194.19', InChIKey: CAF }] } });
     if (u.includes('/description/')) return json({ InformationList: { Information: [{ Description: 'TEST description of caffeine for layout checks.', DescriptionSourceName: 'Test' }] } });
     if (u.includes('/synonyms/')) return json({ InformationList: { Information: [{ Synonym: ['Caffeine', 'Guaranine'] }] } });
+    if (u.includes('pug_view/data')) return json({ Record: { Section: [{ TOCHeading: 'Use and Manufacturing', Section: [{ TOCHeading: 'Uses', Information: [{ ReferenceNumber: 1, Value: { StringWithMarkup: [{ String: 'TEST use: occurs in tea leaves and coffee beans.' }] } }], Section: [{ TOCHeading: 'Use Classification', Information: [{ ReferenceNumber: 1, Value: { StringWithMarkup: [{ String: 'Food additives -> Flavouring agent' }] } }] }] }] }], Reference: [{ ReferenceNumber: 1, SourceName: 'TEST Source' }] } });
     if (u.includes('pug_view/categories')) return json({ SourceCategories: { Categories: [{ Category: 'Chemical Vendors', Sources: [{ SourceName: 'TEST Vendor', SourceRecordURL: 'https://vendor.example.com/x' }] }] } });
     if (u.includes('list=search')) return json({ query: { search: [{ title: 'Q100' }] } });
     if (u.includes('action=wbgetclaims')) {
@@ -74,7 +78,7 @@ async function mockCompoundApis(page) {
 
 async function mockLiveApis(page) {
   await mockCompoundApis(page);
-  await page.route(/ebi\.ac\.uk|eutils\.ncbi|clinicaltrials\.gov\/api|api\.openalex\.org/, (route) => {
+  await page.route(/ebi\.ac\.uk|eutils\.ncbi|clinicaltrials\.gov\/api|api\.openalex\.org|api\.crossref\.org|doaj\.org|api\.fda\.gov/, (route) => {
     const u = route.request().url();
     const body = u.includes('esearch') ? LIVE.esearch : u.includes('esummary') ? LIVE.esummary : LIVE[new URL(u).host];
     route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body ?? {}) });
@@ -83,7 +87,7 @@ async function mockLiveApis(page) {
 
 const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(srv.address().port)));
 
-const ROUTES = ['/', '/?q=caffeine', '/news', '/search?q=DL-methamphetamine%20extraction%20production', '/search', '/search?q=base%20editing', '/saved', '/latest', '/papers', '/patents', '/trials', '/categories', '/categories/crispr-genetic-engineering', '/archive', '/archive/2026-11-18', '/about'];
+const ROUTES = ['/', '/lab', '/lab/new?form=capsule', '/?q=caffeine', '/news', '/search?q=DL-methamphetamine%20extraction%20production', '/search', '/search?q=base%20editing', '/saved', '/latest', '/papers', '/patents', '/trials', '/categories', '/categories/crispr-genetic-engineering', '/archive', '/archive/2026-11-18', '/about'];
 const WIDTHS = [320, 390, 768, 1280];
 const failures = [];
 const fail = (m) => {
