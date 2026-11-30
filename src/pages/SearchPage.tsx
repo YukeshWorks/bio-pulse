@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/Layout';
 import { EmptyState } from '../components/States';
-import { KIND_LABEL, LIVE_SOURCES, searchEverywhere, type LiveKind, type LiveResult, type LiveSourceId, type SourceState } from '../lib/liveSearch';
+import { KIND_LABEL, LIVE_SOURCES, PER_SOURCE, searchEverywhere, type LiveKind, type LiveResult, type LiveSourceId, type SourceState } from '../lib/liveSearch';
 import { useReveal } from '../lib/motion';
 import { isRestrictedProcedureQuery } from '../lib/compound';
 
@@ -12,6 +12,7 @@ const KIND_STYLE: Record<LiveKind, string> = {
   'journal-article': 'text-signal border-signal/40 bg-signal/10',
   trial: 'text-ev-trial border-ev-trial/40 bg-ev-trial/10',
   patent: 'text-ev-patent border-ev-patent/40 bg-ev-patent/10',
+  'drug-label': 'text-ev-reg border-ev-reg/40 bg-ev-reg/10',
   other: 'text-fg-muted border-ink-500 bg-ink-800',
 };
 
@@ -23,6 +24,7 @@ function KindArt({ kind }: { kind: LiveKind }) {
     preprint: <path d="M7 3h7l4 4v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zm2 8h6M9 14h3M14 3v4h4" strokeDasharray="2 1.5" />,
     trial: <path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8" />,
     patent: <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8L12 3z" />,
+    'drug-label': <path d="M8 3h8v4H8zM7 7h10l1 3v10a1 1 0 01-1 1H7a1 1 0 01-1-1V10l1-3zm5 5v6m-3-3h6" />,
     other: <path d="M5 5h14v14H5zM9 9h6v6H9z" />,
   };
   return (
@@ -34,6 +36,7 @@ function KindArt({ kind }: { kind: LiveKind }) {
   );
 }
 
+const fmt = (n: number) => n.toLocaleString('en-IN');
 const SOURCE_NAME = Object.fromEntries(LIVE_SOURCES.map((s) => [s.id, s.name])) as Record<LiveSourceId, string>;
 const EXAMPLES = ['CRISPR base editing', 'CAR-T solid tumors', 'mRNA vaccine', 'plastic degrading enzyme', 'organoid'];
 
@@ -83,6 +86,8 @@ export function SearchPage() {
   const [kind, setKind] = useState<LiveKind | 'all'>('all');
   const [sort, setSort] = useState<'relevance' | 'newest'>('relevance');
   const ctrl = useRef<AbortController | null>(null);
+  const bySource = useRef<Partial<Record<LiveSourceId, LiveResult[]>>>({});
+  const [loadingMore, setLoadingMore] = useState(false);
   const key = enabled.join(',');
 
   useEffect(() => setInput(q), [q]);
@@ -97,12 +102,18 @@ export function SearchPage() {
     ctrl.current = c;
     setResults(null);
     setStates({});
+    setLoadingMore(false);
+    bySource.current = {};
     if (isRestrictedProcedureQuery(q)) return;
     searchEverywhere(q.trim(), enabled, {
       signal: c.signal,
       onPartial: (r) => !c.signal.aborted && setResults(r),
       onSource: (id, s) => !c.signal.aborted && setStates((prev) => ({ ...prev, [id]: s })),
-    }).then((r) => !c.signal.aborted && setResults(r.results));
+    }).then((r) => {
+      if (c.signal.aborted) return;
+      bySource.current = r.bySource;
+      setResults(r.results);
+    });
     return () => c.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, key]);
@@ -118,6 +129,26 @@ export function SearchPage() {
     return c;
   }, [results]);
 
+  const more = (Object.entries(states) as [LiveSourceId, SourceState][]).filter(([id, st]) => enabled.includes(id) && st.status === 'ok' && st.next);
+  const totalMatches = Object.values(states).reduce((n, st) => n + (st.total ?? 0), 0);
+  const loadMore = () => {
+    const c = ctrl.current;
+    if (!c || loadingMore || !more.length) return;
+    setLoadingMore(true);
+    searchEverywhere(q.trim(), more.map(([id]) => id), {
+      signal: c.signal,
+      previous: bySource.current,
+      cursors: Object.fromEntries(more.map(([id, st]) => [id, st.next])),
+      onPartial: (r) => !c.signal.aborted && setResults(r),
+      onSource: (id, st) => !c.signal.aborted && setStates((prev) => ({ ...prev, [id]: st })),
+    }).then((r) => {
+      if (c.signal.aborted) return;
+      bySource.current = r.bySource;
+      setResults(r.results);
+      setLoadingMore(false);
+    });
+  };
+
   const blocked = isRestrictedProcedureQuery(q);
   const loading = !blocked && q.trim().length >= 2 && results === null;
   const stillLoading = Object.values(states).some((st) => st.status === 'loading');
@@ -130,7 +161,7 @@ export function SearchPage() {
   return (
     <>
       <PageHeader eyebrow="Live search · free official & open databases" title="Search everywhere">
-        Search any topic, technology, gene, disease or project name across Europe PMC, PubMed, ClinicalTrials.gov and OpenAlex at once. Results come straight from each database, so they include records BioPulse has never collected.
+        Search any topic, technology, gene, disease, compound or project name across {LIVE_SOURCES.length} free databases at once: {LIVE_SOURCES.map((s) => s.name).join(', ')}. Each database's results appear the moment it answers, and you can keep loading more.
       </PageHeader>
 
       <form
@@ -177,7 +208,12 @@ export function SearchPage() {
             >
               {s.name}
               {on && st?.status === 'loading' && <span className="ml-1 inline-block h-2 w-2 animate-pulse rounded-full bg-accent" aria-label="loading" />}
-              {on && st?.status === 'ok' && <span className="ml-1 text-fg-subtle">{st.count}</span>}
+              {on && st?.status === 'ok' && (
+                <span className="ml-1 text-fg-subtle">
+                  {st.count}
+                  {st.total !== undefined && st.total > st.count && <> of {fmt(st.total)}</>}
+                </span>
+              )}
               {on && st?.status === 'error' && <span className="ml-1 text-ev-reg">!</span>}
             </button>
           );
@@ -242,6 +278,7 @@ export function SearchPage() {
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="text-sm text-fg-muted">
                 {shown.length} result{shown.length === 1 ? '' : 's'} for <strong className="text-fg">“{q}”</strong>
+                {totalMatches > shown.length && <span className="text-fg-subtle"> · {fmt(totalMatches)} matches across all databases</span>}
                 {stillLoading && <span className="ml-2 text-fg-subtle">· more sources still loading…</span>}
               </span>
               <span className="mx-1 text-fg-subtle">·</span>
@@ -267,8 +304,16 @@ export function SearchPage() {
                 ))}
               </ul>
             )}
+            {more.length > 0 && (
+              <div className="mt-5 flex flex-col items-center gap-1.5">
+                <button type="button" onClick={loadMore} disabled={loadingMore} className="rounded-lg border border-accent/60 px-6 py-2.5 text-sm font-semibold text-fg transition hover:bg-accent/10 disabled:opacity-60">
+                  {loadingMore ? 'Loading more…' : `Load ${PER_SOURCE} more from each of ${more.length} database${more.length === 1 ? '' : 's'}`}
+                </button>
+                <span className="text-xs text-fg-subtle">{more.map(([id]) => SOURCE_NAME[id]).join(', ')}</span>
+              </div>
+            )}
             <p className="mt-6 text-xs text-fg-subtle">
-              Live results are shown as each database describes them. BioPulse has not checked, classified or summarised them. “Peer-reviewed” is used only for journal articles marked as such by Europe PMC or PubMed; OpenAlex journal articles are labelled without a review claim. Up to 20 results per source; duplicates found in several databases are merged.
+              Live results are shown as each database describes them. BioPulse has not checked, classified or summarised them. “Peer-reviewed” is used only for journal articles marked as such by Europe PMC or PubMed; OpenAlex, Crossref and DOAJ journal articles are labelled without a review claim. FDA labels are official product labels, not research. {PER_SOURCE} results per source per page; duplicates found in several databases are merged.
             </p>
           </>
         )}

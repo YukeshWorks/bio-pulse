@@ -30,6 +30,7 @@ import {
   type Supplier,
 } from '../lib/compound';
 import { Reveal, useInView } from '../lib/motion';
+import { KIND_LABEL, LIVE_SOURCES, searchEverywhere, type LiveResult, type LiveSourceId, type SourceState } from '../lib/liveSearch';
 
 type Load<T> = { state: 'loading' } | { state: 'ok'; data: T } | { state: 'error' };
 
@@ -543,6 +544,68 @@ function AvailabilityView({
   );
 }
 
+/**
+ * Live research counts and top records for the compound from every free database. Each database's
+ * numbers appear as soon as it answers; a slow one never holds up the rest.
+ */
+function Research({ name }: { name: string }) {
+  const [states, setStates] = useState<Partial<Record<LiveSourceId, SourceState>>>({});
+  const [results, setResults] = useState<LiveResult[]>([]);
+  useEffect(() => {
+    const c = new AbortController();
+    setStates({});
+    setResults([]);
+    searchEverywhere(name, LIVE_SOURCES.map((s) => s.id), {
+      signal: c.signal,
+      onSource: (id, st) => !c.signal.aborted && setStates((prev) => ({ ...prev, [id]: st })),
+      onPartial: (r) => !c.signal.aborted && setResults(r),
+    }).catch(() => undefined);
+    return () => c.abort();
+  }, [name]);
+  const top = results.slice(0, 8);
+  return (
+    <div className="space-y-4">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+        {LIVE_SOURCES.map((src) => {
+          const st = states[src.id];
+          return (
+            <li key={src.id} className="rounded-xl border border-ink-600 bg-ink-850 px-3 py-2.5" title={src.covers}>
+              <p className="truncate text-xs text-fg-subtle">{src.name}</p>
+              <p className="mt-0.5 text-lg font-semibold text-fg">
+                {!st || st.status === 'loading' ? (
+                  <span className="skeleton inline-block h-5 w-12 rounded" aria-label="loading" />
+                ) : st.status === 'error' ? (
+                  <span className="text-sm font-normal text-ev-preprint">unavailable</span>
+                ) : (
+                  (st.total ?? st.count).toLocaleString('en-IN')
+                )}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      {top.length > 0 && (
+        <ul className="divide-y divide-ink-600/60 rounded-xl border border-ink-600">
+          {top.map((r) => (
+            <li key={r.key} className="px-4 py-3">
+              <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-[15px] font-medium leading-snug text-fg hover:text-signal">
+                {r.title}
+              </a>
+              <p className="mt-0.5 text-xs text-fg-subtle">{[KIND_LABEL[r.kind], r.venue, r.date].filter(Boolean).join(' · ')}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="text-sm">
+        <Link to={`/search?q=${encodeURIComponent(name)}`} className="link">
+          See all research on {name} and load more →
+        </Link>
+      </p>
+      <p className="text-xs text-fg-subtle">Numbers are each database’s own match count for “{name}”, fetched live. Records are shown as the databases describe them.</p>
+    </div>
+  );
+}
+
 function Result({ q }: { q: string }) {
   const id = useLoad(() => cached(`resolve:${q}`, () => resolveCompound(q)), [q]);
   const ident: CompoundIdentity | null = id.state === 'ok' ? id.data.identity : null;
@@ -684,6 +747,10 @@ function Result({ q }: { q: string }) {
 
       <Section id="organisms-title" title={`Where ${name} is found in nature`} subtitle="Plants, animals, fungi and microbes in which it has been detected.">
         <Organisms load={key ? orgsEff : { state: 'ok', data: [] }} name={name} onKingdom={onKingdom} />
+      </Section>
+
+      <Section id="research-title" title={`Research on ${name}`} subtitle="Papers, preprints, trials and drug labels from 7 free databases, live.">
+        <Research name={name} />
       </Section>
 
       <Section id="legal-title" title="Is it legal?" subtitle="India first, then other countries.">

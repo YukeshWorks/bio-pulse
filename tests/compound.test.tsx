@@ -262,7 +262,9 @@ describe('Explore page', () => {
     page('caffeine');
     await screen.findByText('Arabica coffee');
     await screen.findByRole('link', { name: /Sigma-Aldrich/ });
-    expect(spy).not.toHaveBeenCalled();
+    // Only the live research counts are fetched again; compound data comes from the cache.
+    const calls = spy.mock.calls.map((c) => String((c as unknown[])[0]));
+    expect(calls.filter((u) => /pubchem|wikidata|inaturalist/.test(u))).toEqual([]);
   });
 
   it('explains when a compound is not found', async () => {
@@ -281,6 +283,22 @@ describe('Explore page', () => {
     expect(screen.getByText('Personal Care')).toBeTruthy();
     await screen.findByText('2 listed');
     expect(screen.queryByText(/step one/)).toBeNull();
+  });
+
+  it('shows live research counts from every database, each as it answers', async () => {
+    const base = fakeApis();
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      const u = String(url);
+      if (u.includes('europepmc')) return Response.json({ hitCount: 32585, resultList: { result: [{ id: '1', source: 'MED', title: 'TEST caffeine paper' }] } });
+      if (u.includes('api.crossref.org')) return new Response('down', { status: 503 });
+      return base(url, init);
+    });
+    page('caffeine');
+    await screen.findByRole('heading', { name: 'Research on Caffeine' });
+    await screen.findByText('32,585');
+    await screen.findByRole('link', { name: 'TEST caffeine paper' });
+    expect(screen.getAllByText('unavailable').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /See all research on Caffeine/ }).getAttribute('href')).toBe('/search?q=Caffeine');
   });
 
   it('corrects a misspelt search and says so', async () => {

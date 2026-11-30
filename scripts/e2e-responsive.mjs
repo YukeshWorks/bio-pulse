@@ -33,12 +33,15 @@ function serve(dataDir) {
   });
 }
 
-/** Synthetic responses for the four live-search APIs (no real network in tests). */
+/** Synthetic responses for the live-search APIs (no real network in tests). */
 const LIVE = {
   'www.ebi.ac.uk': { resultList: { result: [{ id: '99100001', source: 'MED', pmid: '99100001', doi: '10.5555/live.1', title: 'TEST CRISPR base editing in vivo', journalTitle: 'Test Journal', firstPublicationDate: '2026-11-10' }, { id: 'PPR900001', source: 'PPR', title: 'TEST preprint on base editing', firstPublicationDate: '2026-11-12' }] } },
   esearch: { esearchresult: { idlist: ['99100002'] } },
   esummary: { result: { uids: ['99100002'], '99100002': { title: 'TEST PubMed article', sortpubdate: '2026/11/11 00:00', pubtype: ['Journal Article'], authors: [], articleids: [] } } },
   'clinicaltrials.gov': { studies: [{ protocolSection: { identificationModule: { nctId: 'NCT09999911', briefTitle: 'TEST base editing trial' }, statusModule: { overallStatus: 'RECRUITING' } } }] },
+  'api.crossref.org': { message: { 'total-results': 1, items: [{ DOI: '10.5555/live.cr', title: ['TEST Crossref article'], type: 'journal-article', issued: { 'date-parts': [[2026, 11, 2]] } }] } },
+  'doaj.org': { total: 1, results: [{ id: '0123456789abcdef0123456789abcdef', bibjson: { title: 'TEST open-access article', year: '2026', identifier: [] } }] },
+  'api.fda.gov': { meta: { results: { total: 1 } }, results: [{ set_id: '00cc94fa-23b7-4148-87a3-669111267522', effective_time: '20250904', openfda: { brand_name: ['TEST label'], generic_name: ['CAFFEINE'] } }] },
   'api.openalex.org': { results: [{ id: 'https://openalex.org/W9990002', display_name: 'TEST OpenAlex article', type: 'article', primary_location: { source: { type: 'journal' } } }] },
 };
 /** Synthetic PubChem + Wikidata responses for the compound explorer. */
@@ -75,7 +78,7 @@ async function mockCompoundApis(page) {
 
 async function mockLiveApis(page) {
   await mockCompoundApis(page);
-  await page.route(/ebi\.ac\.uk|eutils\.ncbi|clinicaltrials\.gov\/api|api\.openalex\.org/, (route) => {
+  await page.route(/ebi\.ac\.uk|eutils\.ncbi|clinicaltrials\.gov\/api|api\.openalex\.org|api\.crossref\.org|doaj\.org|api\.fda\.gov/, (route) => {
     const u = route.request().url();
     const body = u.includes('esearch') ? LIVE.esearch : u.includes('esummary') ? LIVE.esummary : LIVE[new URL(u).host];
     route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body ?? {}) });
