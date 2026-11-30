@@ -25,6 +25,7 @@ export function Logo({ className = '' }: { className?: string }) {
 
 export const NAV = [
   { to: '/', label: 'Explore', end: true },
+  { to: '/lab', label: 'Lab' },
   { to: '/news', label: 'News' },
   { to: '/latest', label: 'Latest' },
   { to: '/papers', label: 'Papers' },

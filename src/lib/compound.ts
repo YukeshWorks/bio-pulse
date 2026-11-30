@@ -752,3 +752,69 @@ export async function getAvailability(cid: number, f: Fetcher = fetch, signal?: 
 export function areasOf(a: Availability): string[] {
   return [...new Set(a.categories.map((c) => c.split(' → ')[0]))].slice(0, 6);
 }
+
+// ---------------- Drug Lab data (properties, colour, pharmacology text) ----------------
+
+export interface DrugProps {
+  mw?: number;
+  xlogp?: number;
+  hbd?: number;
+  hba?: number;
+  tpsa?: number;
+  rotb?: number;
+}
+
+const n = (v: unknown) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? undefined : Number(v));
+
+export function mapDrugProps(j: any): DrugProps {
+  const p = arr(j?.PropertyTable?.Properties)[0] ?? {};
+  return { mw: n(p.MolecularWeight), xlogp: n(p.XLogP), hbd: n(p.HBondDonorCount), hba: n(p.HBondAcceptorCount), tpsa: n(p.TPSA), rotb: n(p.RotatableBondCount) };
+}
+
+export async function getDrugProps(cid: number, f: Fetcher = fetch, signal?: AbortSignal): Promise<DrugProps> {
+  return mapDrugProps(await getJson(f, `${PUG}/compound/cid/${cid}/property/MolecularWeight,XLogP,HBondDonorCount,HBondAcceptorCount,TPSA,RotatableBondCount/JSON`, signal));
+}
+
+export interface SourcedText {
+  text: string;
+  source: string;
+  url?: string;
+}
+
+/** Every text value in a PUG View section, with its source; "see more" pointers are dropped. */
+export function mapSectionTexts(j: any, max = 4, maxLen = 600): SourcedText[] {
+  const refs = new Map<number, { name: string; url?: string }>();
+  for (const r of arr(j?.Record?.Reference)) refs.set(Number(r?.ReferenceNumber), { name: String(r?.SourceName ?? 'PubChem'), url: typeof r?.URL === 'string' && /^https:\/\//.test(r.URL) ? r.URL : undefined });
+  const out: SourcedText[] = [];
+  const seen = new Set<string>();
+  const walk = (sections: any[]) => {
+    for (const s of sections) {
+      for (const info of arr(s?.Information)) {
+        const ref = refs.get(Number(info?.ReferenceNumber));
+        for (const m of arr(info?.Value?.StringWithMarkup)) {
+          let text = String(m?.String ?? '').replace(/\s+/g, ' ').trim();
+          if (text.length < 4 || /^for more|please visit/i.test(text)) continue;
+          if (text.length > maxLen) text = `${text.slice(0, maxLen).replace(/\s+\S*$/, '')}…`;
+          const k = fold(text).slice(0, 80);
+          if (seen.has(k)) continue;
+          seen.add(k);
+          out.push({ text, source: ref?.name ?? 'PubChem', url: ref?.url });
+        }
+      }
+      walk(arr(s?.Section));
+    }
+  };
+  walk(arr(j?.Record?.Section));
+  return out.slice(0, max);
+}
+
+/** One named PubChem section (e.g. "Mechanism of Action"); a missing section is an empty list. */
+export async function getSectionTexts(cid: number, heading: string, f: Fetcher = fetch, signal?: AbortSignal, max = 4): Promise<SourcedText[]> {
+  const h = encodeURIComponent(heading).replace(/%20/g, '+').replace(/%2F/gi, '/');
+  try {
+    return mapSectionTexts(await getJson(f, `https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/${cid}/JSON?heading=${h}`, signal), max);
+  } catch (e) {
+    if (e instanceof Error && e.message === 'not-found') return [];
+    throw e;
+  }
+}

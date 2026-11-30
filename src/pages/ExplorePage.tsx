@@ -777,6 +777,11 @@ function Result({ q }: { q: string }) {
                 Read published research on how {name} is extracted or produced →
               </Link>
             </p>
+            <p className="mt-2 text-sm">
+              <Link to={`/lab/new?form=tablet&add=${encodeURIComponent(name)}`} className="link">
+                Put {name} in a virtual tablet and test it in the Drug Lab →
+              </Link>
+            </p>
           </>
         )}
       </Section>

@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { ExplorePage } from './pages/ExplorePage';
 import { SearchPage } from './pages/SearchPage';
 import { SavedPage } from './pages/SavedPage';
+import { DesignerRoute, FormulationPage, LabPage } from './pages/LabPages';
 import { CategoriesPage, CategoryPage, LatestPage, PapersPage, PatentsPage, TrialsPage } from './pages/ListPages';
 
 /** Hash routing keeps deep links working on GitHub Pages without server-side rewrites. */
@@ -16,6 +17,10 @@ export function AppRoutes() {
     <Layout>
       <Routes>
         <Route path="/" element={<ExplorePage />} />
+        <Route path="/lab" element={<LabPage />} />
+        <Route path="/lab/new" element={<DesignerRoute />} />
+        <Route path="/lab/:id" element={<FormulationPage />} />
+        <Route path="/lab/:id/edit" element={<DesignerRoute />} />
         <Route path="/news" element={<HomePage />} />
         <Route path="/latest" element={<LatestPage />} />
         <Route path="/papers" element={<PapersPage />} />
