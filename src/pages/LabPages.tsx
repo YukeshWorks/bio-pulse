@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../components/Layout';
 import { EmptyState } from '../components/States';
 import { Pill, PillFlat } from '../components/Pill';
+import { BodyJourney } from '../components/BodyJourney';
 import { fuzzyCompounds, matchRestrictedName, suggestCompounds, type SourcedText, type Suggestions } from '../lib/compound';
 import {
   defaultExcipients,
@@ -518,41 +519,6 @@ export function FormulationPage() {
 // ======================= Test =======================
 type TestData = Record<TestHeading, SourcedText[]>;
 
-const ORGANS: Record<string, [number, number, string]> = {
-  mouth: [100, 44, 'Mouth'],
-  stomach: [112, 132, 'Stomach'],
-  intestine: [100, 172, 'Small intestine'],
-  liver: [82, 122, 'Liver'],
-  heart: [94, 96, 'Heart'],
-  brain: [100, 20, 'Brain'],
-  kidney: [124, 150, 'Kidneys'],
-  arm: [158, 120, 'Vein in the arm'],
-};
-
-function Body({ where }: { where: string }) {
-  const [x, y] = ORGANS[where] ?? ORGANS.heart;
-  return (
-    <svg viewBox="0 0 200 250" className="mx-auto h-72 w-auto" role="img" aria-label={`Now at: ${ORGANS[where]?.[2] ?? where}`}>
-      <g fill="none" stroke="currentColor" className="text-ink-500" strokeWidth="2">
-        <circle cx="100" cy="24" r="18" />
-        <path d="M100 42v8M66 58q34-12 68 0l6 90q-40 14-80 0z" />
-        <path d="M66 60l-18 70M134 60l24 66M78 148l-6 92M122 148l6 92" />
-      </g>
-      {Object.entries(ORGANS).map(([k, [ox, oy, label]]) => (
-        <g key={k}>
-          <circle cx={ox} cy={oy} r={k === where ? 9 : 5} className={k === where ? 'fill-accent/30 stroke-accent' : 'fill-ink-700 stroke-ink-500'} strokeWidth="1.5" />
-          {k === where && (
-            <text x={ox + 12} y={oy + 4} className="fill-fg text-[9px]">
-              {label}
-            </text>
-          )}
-        </g>
-      ))}
-      <circle r="5" className="fill-accent" style={{ transform: `translate(${x}px, ${y}px)`, transition: 'transform 0.9s cubic-bezier(.4,0,.2,1)' }} />
-    </svg>
-  );
-}
-
 function Chart({ series }: { series: { name: string; color: string; pk: PkResult }[] }) {
   const W = 560;
   const H = 220;
@@ -639,7 +605,7 @@ export function TestPanel({ f }: { f: Formulation }) {
   useEffect(() => {
     if (!playing) return;
     if (step >= steps.length - 1) return setPlaying(false);
-    const t = setTimeout(() => setStep((s) => s + 1), 1800);
+    const t = setTimeout(() => setStep((s) => s + 1), 2600);
     return () => clearTimeout(t);
   }, [playing, step, steps.length]);
 
@@ -657,6 +623,7 @@ export function TestPanel({ f }: { f: Formulation }) {
   if (blocked) return <p className="card p-5 text-sm text-ev-reg">Testing is not available for {blocked.name}, a controlled or dangerous substance.</p>;
 
   const cur = steps[step];
+  const times = stepTimes(f.form, steps, series[0]?.pk);
   const interactions = data ? findInteractions(Object.fromEntries(f.actives.map((a) => [a.name, data[a.cid]?.Interactions ?? []])), f.actives.map((a) => a.name)) : [];
   const checks = [
     ...realChecks(f),
@@ -668,10 +635,13 @@ export function TestPanel({ f }: { f: Formulation }) {
   return (
     <div className="space-y-5" aria-live="polite">
       <Block title={`Journey through the body: ${FORM_NAME[f.form].toLowerCase()}`}>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[220px_1fr]">
-          <Body where={cur.where} />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,300px)_1fr]">
+          <BodyJourney form={f.form} steps={steps} step={step} color={productColour(f)} times={times} />
           <div>
-            <ol className="space-y-1.5">
+            <div className="mb-3 h-1 overflow-hidden rounded-full bg-ink-700" aria-hidden>
+              <div className="h-full origin-left rounded-full bg-accent" style={{ transform: `scaleX(${(step + 1) / steps.length})`, transition: 'transform 300ms cubic-bezier(0.16, 1, 0.3, 1)' }} />
+            </div>
+            <ol className="relative space-y-1">
               {steps.map((s, i) => (
                 <li key={s.id}>
                   <button
@@ -680,16 +650,25 @@ export function TestPanel({ f }: { f: Formulation }) {
                       setPlaying(false);
                       setStep(i);
                     }}
-                    className={`w-full rounded-lg border px-3 py-2 text-left text-sm transition ${i === step ? 'border-accent bg-accent/10 text-fg' : i < step ? 'border-ink-600 text-fg-muted' : 'border-ink-700 text-fg-subtle'}`}
+                    aria-current={i === step ? 'step' : undefined}
+                    className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors duration-150 ${i === step ? 'bg-accent/10 text-fg' : i < step ? 'text-fg-muted hover:bg-ink-800' : 'text-fg-subtle hover:bg-ink-800'}`}
                   >
-                    <span className="mr-2 font-mono text-xs">{i + 1}</span>
-                    {s.title}
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold transition-colors duration-200 ${i < step ? 'border-accent bg-accent text-ink-950' : i === step ? 'border-accent text-accent' : 'border-ink-500 text-fg-subtle'}`}
+                    >
+                      {i < step ? '✓' : i + 1}
+                    </span>
+                    <span className="flex-1">{s.title}</span>
+                    <span className="hidden text-xs text-fg-subtle sm:inline">{times[i]}</span>
                   </button>
                 </li>
               ))}
             </ol>
-            <div className="mt-3 rounded-xl border border-ink-600 p-4">
-              <p className="font-medium text-fg">{cur.title}</p>
+            <div key={step} className="step-in mt-3 rounded-xl border border-ink-600 bg-ink-850 p-4">
+              <p className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-medium text-fg">{cur.title}</span>
+                {times[step] && <span className="text-xs text-accent">{times[step]}</span>}
+              </p>
               <p className="mt-1 text-sm text-fg-muted">{cur.text}</p>
               {cur.heading &&
                 data &&
@@ -707,7 +686,7 @@ export function TestPanel({ f }: { f: Formulation }) {
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
-                className="rounded-lg border border-ink-500 px-4 py-1.5 text-sm text-fg hover:border-accent/60"
+                className="rounded-lg border border-ink-500 px-4 py-1.5 text-sm text-fg transition-colors duration-150 hover:border-accent/60"
                 onClick={() => {
                   setStep(0);
                   setPlaying(true);
@@ -716,7 +695,7 @@ export function TestPanel({ f }: { f: Formulation }) {
                 ↻ Replay
               </button>
               {step < steps.length - 1 && (
-                <button type="button" className="rounded-lg border border-ink-500 px-4 py-1.5 text-sm text-fg hover:border-accent/60" onClick={() => setPlaying((p) => !p)}>
+                <button type="button" className="rounded-lg border border-ink-500 px-4 py-1.5 text-sm text-fg transition-colors duration-150 hover:border-accent/60" onClick={() => setPlaying((p) => !p)}>
                   {playing ? 'Pause' : 'Play'}
                 </button>
               )}
@@ -813,6 +792,21 @@ export function TestPanel({ f }: { f: Formulation }) {
       </Block>
     </div>
   );
+}
+
+/** Rough time after taking it for each step, from textbook ranges and the model's own peak and clearance. */
+export function stepTimes(form: DoseForm, steps: { id: string }[], pk?: PkResult): string[] {
+  const t: Record<string, string> = {
+    mouth: '0 min',
+    stomach: form === 'tablet' ? '5–30 min' : form === 'capsule' ? '5–15 min' : '1–5 min',
+    gut: pk ? `up to ${fmtH(pk.tmaxH)}` : '30 min – 2 h',
+    liver: 'same time',
+    vein: '0 min',
+    blood: form === 'injection' ? 'within 1 min' : pk ? `peak ≈ ${fmtH(pk.tmaxH)}` : 'peak in 1–2 h',
+    target: pk ? `strongest for ~${fmtH(Math.max(pk.hoursAboveHalf, 0.2))}` : 'while levels are high',
+    clear: pk ? `mostly gone by ~${fmtH(pk.goneByH)}` : 'about 5 half-lives',
+  };
+  return steps.map((s) => t[s.id] ?? '');
 }
 
 const fmtH = (h: number) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h >= 10 ? Math.round(h) : Math.round(h * 10) / 10} h`);
