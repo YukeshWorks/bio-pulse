@@ -267,3 +267,24 @@ describe('Drug Lab pages', () => {
     expect(getFormulation(saved.id)?.name).toBe('Renamed');
   });
 });
+
+describe('body journey route', () => {
+  it('passes every step of each form in order along a smooth path', async () => {
+    const { routeFor, sampleRoute } = await import('../src/components/BodyJourney');
+    for (const form of ['tablet', 'capsule', 'powder', 'injection'] as const) {
+      const { pts, stops } = sampleRoute(routeFor(form));
+      const order = journey(form).map((s) => stops[s.id]);
+      expect(order.every((x) => typeof x === 'number')).toBe(true);
+      expect([...order].sort((a, b) => a - b)).toEqual(order);
+      expect(pts.length).toBeGreaterThan(order.length * 10);
+    }
+  });
+  it('shows times for each step from the model', async () => {
+    const { stepTimes } = await import('../src/pages/LabPages');
+    const pk = simulate({ form: 'tablet', mg: 100, halfLifeH: 5, rule: ruleOfFive(caffeine.props) });
+    const t = stepTimes('tablet', journey('tablet'), pk);
+    expect(t[0]).toBe('0 min');
+    expect(t[4]).toMatch(/^peak ≈ /);
+    expect(t[6]).toMatch(/^mostly gone by ~/);
+  });
+});
