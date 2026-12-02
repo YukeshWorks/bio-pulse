@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "lastAttempt": "2026-12-01T17:42:21.202Z",
-  "lastAttemptDate": "2026-12-01",
+  "lastAttempt": "2026-12-02T22:58:21.606Z",
+  "lastAttemptDate": "2026-12-03",
   "outcome": "published",
-  "lastSuccessfulUpdate": "2026-12-01T17:42:21.202Z",
-  "lastSuccessfulDate": "2026-12-01",
-  "message": "Published 200 metadata-validated records (60 links live-checked); 1 source(s) failed: fda.",
+  "lastSuccessfulUpdate": "2026-12-02T22:58:21.606Z",
+  "lastSuccessfulDate": "2026-12-03",
+  "message": "Published 200 metadata-validated records (60 links live-checked).",
   "sources": [
     {
       "id": "pubmed",
       "name": "PubMed (NCBI E-utilities)",
       "status": "ok",
-      "fetched": 181,
-      "accepted": 75,
-      "rejected": 79,
-      "durationMs": 8379,
+      "fetched": 167,
+      "accepted": 68,
+      "rejected": 90,
+      "durationMs": 12240,
       "rejectReasons": {
-        "already-published": 18,
-        "not-biotech-relevant": 61
+        "already-published": 28,
+        "not-biotech-relevant": 62
       },
-      "capped": 27
+      "capped": 9
     },
     {
       "id": "europepmc",
@@ -27,61 +27,65 @@
       "status": "ok",
       "fetched": 150,
       "accepted": 62,
-      "rejected": 78,
-      "durationMs": 57972,
+      "rejected": 71,
+      "durationMs": 5790,
       "rejectReasons": {
-        "already-published": 1,
-        "not-biotech-relevant": 77
+        "not-biotech-relevant": 71
       },
-      "capped": 3
+      "capped": 1
     },
     {
       "id": "biorxiv",
       "name": "bioRxiv",
       "status": "ok",
-      "fetched": 348,
-      "accepted": 48,
-      "rejected": 263,
-      "durationMs": 107296,
-      "note": "stopped after 20 pages (600/640 postings scanned)",
+      "fetched": 342,
+      "accepted": 54,
+      "rejected": 264,
+      "durationMs": 32122,
+      "note": "stopped after 20 pages (600/622 postings scanned)",
       "rejectReasons": {
-        "already-published": 9,
-        "not-biotech-relevant": 254
+        "already-published": 19,
+        "not-biotech-relevant": 245
       },
-      "capped": 37
+      "capped": 24
     },
     {
       "id": "medrxiv",
       "name": "medRxiv",
       "status": "ok",
-      "fetched": 28,
-      "accepted": 2,
-      "rejected": 25,
-      "durationMs": 5930,
+      "fetched": 16,
+      "accepted": 3,
+      "rejected": 13,
+      "durationMs": 4055,
       "rejectReasons": {
-        "already-published": 2,
-        "not-biotech-relevant": 23
-      },
-      "capped": 1
+        "already-published": 1,
+        "not-biotech-relevant": 12
+      }
     },
     {
       "id": "clinicaltrials",
       "name": "ClinicalTrials.gov",
       "status": "ok",
-      "fetched": 13,
-      "accepted": 13,
-      "rejected": 0,
-      "durationMs": 86
+      "fetched": 20,
+      "accepted": 10,
+      "rejected": 10,
+      "durationMs": 219,
+      "rejectReasons": {
+        "already-published": 10
+      }
     },
     {
       "id": "fda",
       "name": "U.S. FDA (official RSS)",
-      "status": "failed",
-      "fetched": 0,
-      "accepted": 0,
-      "rejected": 0,
-      "durationMs": 334,
-      "error": "All U.S. FDA feeds failed: FDA Press Releases: HTTP 404 for https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml; FDA What's New: Vaccines, Blood & Biologics: HTTP 404 for https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/biologics/rss.xml"
+      "status": "ok",
+      "fetched": 18,
+      "accepted": 3,
+      "rejected": 15,
+      "durationMs": 281,
+      "rejectReasons": {
+        "already-published": 2,
+        "not-biotech-relevant": 13
+      }
     },
     {
       "id": "ema",
@@ -90,7 +94,7 @@
       "fetched": 0,
       "accepted": 0,
       "rejected": 0,
-      "durationMs": 76
+      "durationMs": 866
     },
     {
       "id": "epo",
@@ -114,6 +118,12 @@
     }
   ],
   "history": [
+    {
+      "at": "2026-12-02T22:58:21.606Z",
+      "outcome": "published",
+      "records": 200,
+      "failedSources": []
+    },
     {
       "at": "2026-12-01T17:42:21.202Z",
       "outcome": "published",

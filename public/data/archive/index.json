@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T17:42:21.202Z",
+  "updatedAt": "2026-12-02T22:58:21.606Z",
   "days": [
+    {
+      "date": "2026-12-03",
+      "total": 200,
+      "byEvidence": {
+        "PEER-REVIEWED": 130,
+        "REGULATORY UPDATE": 3,
+        "PREPRINT": 57,
+        "CLINICAL TRIAL": 10
+      },
+      "byCategory": {
+        "molecular-biology": 22,
+        "bioinformatics": 19,
+        "biosensors": 2,
+        "microbiology": 36,
+        "crispr-genetic-engineering": 20,
+        "protein-engineering": 5,
+        "marine-biotech": 3,
+        "stem-cells-regenerative": 11,
+        "immunotechnology": 25,
+        "biomaterials-nanobiotech": 22,
+        "bioprocess-engineering": 2,
+        "vaccines-diagnostics": 12,
+        "ai-drug-discovery": 4,
+        "synthetic-biology": 2,
+        "pharma-biotech": 8,
+        "industrial-biotech": 4,
+        "food-biotech": 2,
+        "environmental-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Single cell RNA sequencing of D. pseudoobscura testes reveals transcriptional signatures…”, a peer-reviewed study, one of 200 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-01",
       "total": 200,
