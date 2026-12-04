@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T22:58:21.606Z",
+  "updatedAt": "2026-12-04T02:14:04.730Z",
   "days": [
+    {
+      "date": "2026-12-04",
+      "total": 200,
+      "byEvidence": {
+        "PEER-REVIEWED": 140,
+        "REGULATORY UPDATE": 1,
+        "PREPRINT": 50,
+        "CLINICAL TRIAL": 9
+      },
+      "byCategory": {
+        "environmental-biotech": 3,
+        "immunotechnology": 20,
+        "microbiology": 43,
+        "stem-cells-regenerative": 10,
+        "biomaterials-nanobiotech": 17,
+        "molecular-biology": 18,
+        "biosensors": 6,
+        "crispr-genetic-engineering": 21,
+        "pharma-biotech": 13,
+        "marine-biotech": 3,
+        "industrial-biotech": 2,
+        "synthetic-biology": 6,
+        "bioinformatics": 12,
+        "ai-drug-discovery": 8,
+        "vaccines-diagnostics": 7,
+        "food-biotech": 8,
+        "protein-engineering": 2,
+        "agricultural-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Microalgae-based wastewater treatment for simultaneous nutrient and micropollutant removal under the…”, a peer-reviewed study, one of 200 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-03",
       "total": 200,
