@@ -1,7 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T02:14:04.730Z",
+  "updatedAt": "2026-12-05T09:26:05.259Z",
   "days": [
+    {
+      "date": "2026-12-05",
+      "total": 170,
+      "byEvidence": {
+        "PEER-REVIEWED": 115,
+        "CLINICAL TRIAL": 8,
+        "PREPRINT": 46,
+        "REGULATORY UPDATE": 1
+      },
+      "byCategory": {
+        "vaccines-diagnostics": 3,
+        "immunotechnology": 12,
+        "biomaterials-nanobiotech": 16,
+        "biosensors": 5,
+        "bioinformatics": 10,
+        "microbiology": 36,
+        "food-biotech": 2,
+        "crispr-genetic-engineering": 19,
+        "stem-cells-regenerative": 18,
+        "molecular-biology": 12,
+        "industrial-biotech": 7,
+        "protein-engineering": 4,
+        "environmental-biotech": 2,
+        "synthetic-biology": 1,
+        "ai-drug-discovery": 5,
+        "marine-biotech": 3,
+        "pharma-biotech": 12,
+        "agricultural-biotech": 1,
+        "bioprocess-engineering": 2
+      },
+      "briefing": "Today's top biotech story is “Accelerating Pre-Clinical mRNA-LNP vaccine Studies: Optimising dosing and assessment timepoints for…”, a peer-reviewed study, one of 170 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-04",
       "total": 200,
