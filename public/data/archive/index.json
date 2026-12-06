@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T09:26:05.259Z",
+  "updatedAt": "2026-12-06T09:05:58.330Z",
   "days": [
+    {
+      "date": "2026-12-06",
+      "total": 129,
+      "byEvidence": {
+        "PEER-REVIEWED": 108,
+        "PREPRINT": 21
+      },
+      "byCategory": {
+        "marine-biotech": 1,
+        "bioinformatics": 7,
+        "immunotechnology": 22,
+        "crispr-genetic-engineering": 16,
+        "stem-cells-regenerative": 8,
+        "biomaterials-nanobiotech": 18,
+        "microbiology": 18,
+        "molecular-biology": 11,
+        "ai-drug-discovery": 7,
+        "biosensors": 2,
+        "vaccines-diagnostics": 8,
+        "bioprocess-engineering": 1,
+        "agricultural-biotech": 1,
+        "food-biotech": 6,
+        "pharma-biotech": 3
+      },
+      "briefing": "Today's top biotech story is “Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous…”, a peer-reviewed study, one of 129 new records today, most of them in immunotechnology."
+    },
     {
       "date": "2026-12-05",
       "total": 170,
