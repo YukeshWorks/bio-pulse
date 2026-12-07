@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T09:05:58.330Z",
+  "updatedAt": "2026-12-07T10:07:35.502Z",
   "days": [
+    {
+      "date": "2026-12-07",
+      "total": 83,
+      "byEvidence": {
+        "PEER-REVIEWED": 79,
+        "REGULATORY UPDATE": 1,
+        "PREPRINT": 3
+      },
+      "byCategory": {
+        "microbiology": 12,
+        "vaccines-diagnostics": 7,
+        "immunotechnology": 8,
+        "crispr-genetic-engineering": 10,
+        "bioinformatics": 3,
+        "biomaterials-nanobiotech": 16,
+        "stem-cells-regenerative": 11,
+        "synthetic-biology": 1,
+        "marine-biotech": 1,
+        "ai-drug-discovery": 3,
+        "biosensors": 1,
+        "food-biotech": 4,
+        "molecular-biology": 5,
+        "industrial-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Improving Anti-vancomycin Resistance Activity of Class I Lasso Peptides…”, a peer-reviewed study, one of 83 new records today, most of them in biomaterials & nanobiotechnology."
+    },
     {
       "date": "2026-12-06",
       "total": 129,
