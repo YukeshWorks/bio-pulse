@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T10:07:35.502Z",
+  "updatedAt": "2026-12-08T12:00:42.992Z",
   "days": [
+    {
+      "date": "2026-12-08",
+      "total": 181,
+      "byEvidence": {
+        "PEER-REVIEWED": 115,
+        "REGULATORY UPDATE": 1,
+        "PREPRINT": 61,
+        "CLINICAL TRIAL": 4
+      },
+      "byCategory": {
+        "bioprocess-engineering": 3,
+        "vaccines-diagnostics": 8,
+        "biomaterials-nanobiotech": 23,
+        "biosensors": 7,
+        "environmental-biotech": 3,
+        "stem-cells-regenerative": 13,
+        "crispr-genetic-engineering": 19,
+        "pharma-biotech": 7,
+        "microbiology": 32,
+        "immunotechnology": 17,
+        "protein-engineering": 3,
+        "agricultural-biotech": 1,
+        "bioinformatics": 13,
+        "molecular-biology": 21,
+        "food-biotech": 2,
+        "industrial-biotech": 5,
+        "ai-drug-discovery": 2,
+        "marine-biotech": 2
+      },
+      "briefing": "Today's top biotech story is “A Computational Framework for Scaling Up Monoclonal Antibody Production in pH-Heterogeneous…”, a peer-reviewed study, one of 181 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-07",
       "total": 83,

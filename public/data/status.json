@@ -1,90 +1,94 @@
 {
   "schemaVersion": 1,
-  "lastAttempt": "2026-12-07T10:07:35.502Z",
-  "lastAttemptDate": "2026-12-07",
+  "lastAttempt": "2026-12-08T12:00:42.992Z",
+  "lastAttemptDate": "2026-12-08",
   "outcome": "published",
-  "lastSuccessfulUpdate": "2026-12-07T10:07:35.502Z",
-  "lastSuccessfulDate": "2026-12-07",
-  "message": "Published 83 metadata-validated records (60 links live-checked); 2 source(s) failed: biorxiv, medrxiv.",
+  "lastSuccessfulUpdate": "2026-12-08T12:00:42.992Z",
+  "lastSuccessfulDate": "2026-12-08",
+  "message": "Published 181 metadata-validated records (60 links live-checked).",
   "sources": [
     {
       "id": "pubmed",
       "name": "PubMed (NCBI E-utilities)",
       "status": "ok",
-      "fetched": 142,
-      "accepted": 48,
-      "rejected": 94,
-      "durationMs": 9669,
+      "fetched": 176,
+      "accepted": 72,
+      "rejected": 104,
+      "durationMs": 12717,
       "rejectReasons": {
         "already-published": 36,
-        "not-biotech-relevant": 58
+        "not-biotech-relevant": 68
       }
     },
     {
       "id": "europepmc",
       "name": "Europe PMC",
       "status": "ok",
-      "fetched": 136,
-      "accepted": 34,
-      "rejected": 68,
-      "durationMs": 10203,
+      "fetched": 150,
+      "accepted": 52,
+      "rejected": 64,
+      "durationMs": 24519,
       "rejectReasons": {
-        "already-published": 16,
-        "not-biotech-relevant": 52
+        "already-published": 5,
+        "not-biotech-relevant": 59
       }
     },
     {
       "id": "biorxiv",
       "name": "bioRxiv",
-      "status": "failed",
-      "fetched": 0,
-      "accepted": 0,
-      "rejected": 0,
-      "durationMs": 161752,
-      "error": "Network error for https://api.biorxiv.org/details/biorxiv/2026-12-05/2026-12-07/30/json: The operation was aborted due to timeout"
+      "status": "ok",
+      "fetched": 141,
+      "accepted": 46,
+      "rejected": 95,
+      "durationMs": 121774,
+      "rejectReasons": {
+        "not-biotech-relevant": 95
+      }
     },
     {
       "id": "medrxiv",
       "name": "medRxiv",
-      "status": "failed",
-      "fetched": 0,
-      "accepted": 0,
-      "rejected": 0,
-      "durationMs": 380831,
-      "error": "Network error for https://api.biorxiv.org/details/medrxiv/2026-12-05/2026-12-07/90/json: The operation was aborted due to timeout"
+      "status": "ok",
+      "fetched": 15,
+      "accepted": 6,
+      "rejected": 9,
+      "durationMs": 20831,
+      "rejectReasons": {
+        "not-biotech-relevant": 9
+      }
     },
     {
       "id": "clinicaltrials",
       "name": "ClinicalTrials.gov",
-      "status": "empty",
-      "fetched": 0,
-      "accepted": 0,
+      "status": "ok",
+      "fetched": 4,
+      "accepted": 4,
       "rejected": 0,
-      "durationMs": 140
+      "durationMs": 212
     },
     {
       "id": "fda",
       "name": "U.S. FDA (official RSS)",
       "status": "ok",
-      "fetched": 3,
-      "accepted": 0,
-      "rejected": 3,
-      "durationMs": 277,
+      "fetched": 11,
+      "accepted": 1,
+      "rejected": 10,
+      "durationMs": 295,
       "rejectReasons": {
-        "not-biotech-relevant": 3
+        "missing-title": 1,
+        "not-biotech-relevant": 9
       }
     },
     {
       "id": "ema",
       "name": "European Medicines Agency (official RSS)",
       "status": "ok",
-      "fetched": 3,
-      "accepted": 1,
-      "rejected": 2,
-      "durationMs": 644,
+      "fetched": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "durationMs": 847,
       "rejectReasons": {
-        "already-published": 1,
-        "not-biotech-relevant": 1
+        "already-published": 1
       }
     },
     {
@@ -109,6 +113,12 @@
     }
   ],
   "history": [
+    {
+      "at": "2026-12-08T12:00:42.992Z",
+      "outcome": "published",
+      "records": 181,
+      "failedSources": []
+    },
     {
       "at": "2026-12-07T10:07:35.502Z",
       "outcome": "published",
