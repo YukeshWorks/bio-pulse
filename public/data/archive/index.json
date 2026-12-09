@@ -1,7 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T12:00:42.992Z",
+  "updatedAt": "2026-12-09T13:07:04.778Z",
   "days": [
+    {
+      "date": "2026-12-09",
+      "total": 192,
+      "byEvidence": {
+        "PEER-REVIEWED": 101,
+        "REGULATORY UPDATE": 1,
+        "CLINICAL TRIAL": 10,
+        "PREPRINT": 80
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 18,
+        "stem-cells-regenerative": 23,
+        "biomaterials-nanobiotech": 19,
+        "immunotechnology": 17,
+        "biosensors": 2,
+        "molecular-biology": 15,
+        "microbiology": 35,
+        "vaccines-diagnostics": 4,
+        "ai-drug-discovery": 4,
+        "bioinformatics": 19,
+        "environmental-biotech": 1,
+        "marine-biotech": 2,
+        "food-biotech": 6,
+        "pharma-biotech": 13,
+        "synthetic-biology": 5,
+        "bioprocess-engineering": 2,
+        "protein-engineering": 3,
+        "industrial-biotech": 3,
+        "agricultural-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Development of a strain-adapted CRISPR/nCas9 genome editing tool for Lactobacillus gasseri…”, a peer-reviewed study, one of 192 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-08",
       "total": 181,
