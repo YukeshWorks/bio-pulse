@@ -1,7 +1,37 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T15:37:13.022Z",
+  "updatedAt": "2026-12-11T16:45:42.535Z",
   "days": [
+    {
+      "date": "2026-12-11",
+      "total": 184,
+      "byEvidence": {
+        "PEER-REVIEWED": 113,
+        "CLINICAL TRIAL": 12,
+        "PREPRINT": 58,
+        "REGULATORY UPDATE": 1
+      },
+      "byCategory": {
+        "molecular-biology": 26,
+        "crispr-genetic-engineering": 18,
+        "industrial-biotech": 3,
+        "microbiology": 23,
+        "ai-drug-discovery": 8,
+        "immunotechnology": 26,
+        "stem-cells-regenerative": 19,
+        "biosensors": 6,
+        "biomaterials-nanobiotech": 15,
+        "bioinformatics": 10,
+        "vaccines-diagnostics": 12,
+        "marine-biotech": 3,
+        "synthetic-biology": 5,
+        "pharma-biotech": 5,
+        "food-biotech": 2,
+        "bioprocess-engineering": 2,
+        "protein-engineering": 1
+      },
+      "briefing": "Today's top biotech story is “Condition assignment determines the appropriate differential gene expression test in…”, a peer-reviewed study, one of 184 new records today, most of them in molecular biology."
+    },
     {
       "date": "2026-12-10",
       "total": 183,
