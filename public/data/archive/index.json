@@ -1,7 +1,37 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T16:45:42.535Z",
+  "updatedAt": "2026-12-12T15:47:13.399Z",
   "days": [
+    {
+      "date": "2026-12-12",
+      "total": 172,
+      "byEvidence": {
+        "PEER-REVIEWED": 116,
+        "PREPRINT": 56
+      },
+      "byCategory": {
+        "immunotechnology": 18,
+        "microbiology": 32,
+        "stem-cells-regenerative": 23,
+        "crispr-genetic-engineering": 22,
+        "molecular-biology": 16,
+        "biomaterials-nanobiotech": 19,
+        "protein-engineering": 3,
+        "bioprocess-engineering": 3,
+        "food-biotech": 6,
+        "marine-biotech": 7,
+        "environmental-biotech": 1,
+        "bioinformatics": 11,
+        "pharma-biotech": 2,
+        "vaccines-diagnostics": 3,
+        "industrial-biotech": 1,
+        "agricultural-biotech": 2,
+        "ai-drug-discovery": 1,
+        "biosensors": 1,
+        "synthetic-biology": 1
+      },
+      "briefing": "Today's top biotech story is “From Tumor-Infiltrating Lymphocytes to Engineered T-Cell Therapies: Scientific Milestones and Perspectives…”, a peer-reviewed study, one of 172 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-11",
       "total": 184,
