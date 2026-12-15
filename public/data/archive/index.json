@@ -1,7 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T15:58:41.957Z",
+  "updatedAt": "2026-12-15T20:35:52.583Z",
   "days": [
+    {
+      "date": "2026-12-16",
+      "total": 200,
+      "byEvidence": {
+        "PEER-REVIEWED": 132,
+        "REGULATORY UPDATE": 2,
+        "CLINICAL TRIAL": 7,
+        "PREPRINT": 59
+      },
+      "byCategory": {
+        "synthetic-biology": 5,
+        "microbiology": 32,
+        "bioinformatics": 14,
+        "crispr-genetic-engineering": 31,
+        "vaccines-diagnostics": 10,
+        "biomaterials-nanobiotech": 18,
+        "molecular-biology": 18,
+        "immunotechnology": 24,
+        "stem-cells-regenerative": 14,
+        "bioprocess-engineering": 2,
+        "marine-biotech": 3,
+        "biosensors": 5,
+        "pharma-biotech": 4,
+        "food-biotech": 6,
+        "ai-drug-discovery": 9,
+        "industrial-biotech": 2,
+        "environmental-biotech": 1,
+        "protein-engineering": 1,
+        "agricultural-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “KELPE: knock-in exchangeable dual landing pad embryonic stem cells enable efficient…”, a peer-reviewed study, one of 200 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-14",
       "total": 144,
