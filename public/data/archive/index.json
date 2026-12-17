@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T12:40:12.445Z",
+  "updatedAt": "2026-12-17T07:30:17.303Z",
   "days": [
+    {
+      "date": "2026-12-17",
+      "total": 90,
+      "byEvidence": {
+        "PEER-REVIEWED": 82,
+        "REGULATORY UPDATE": 2,
+        "CLINICAL TRIAL": 4,
+        "PREPRINT": 2
+      },
+      "byCategory": {
+        "vaccines-diagnostics": 4,
+        "crispr-genetic-engineering": 10,
+        "microbiology": 9,
+        "stem-cells-regenerative": 10,
+        "synthetic-biology": 3,
+        "industrial-biotech": 2,
+        "pharma-biotech": 6,
+        "bioinformatics": 3,
+        "immunotechnology": 12,
+        "biomaterials-nanobiotech": 6,
+        "marine-biotech": 4,
+        "biosensors": 5,
+        "molecular-biology": 6,
+        "environmental-biotech": 3,
+        "food-biotech": 4,
+        "bioprocess-engineering": 1,
+        "protein-engineering": 1,
+        "ai-drug-discovery": 1
+      },
+      "briefing": "Today's top biotech story is “Repurposing mRNA Vaccines as Universal Boosters to Potentiate Adoptive T Cell…”, a peer-reviewed study, one of 90 new records today, most of them in immunotechnology."
+    },
     {
       "date": "2026-12-16",
       "total": 200,

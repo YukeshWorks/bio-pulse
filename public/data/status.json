@@ -1,89 +1,81 @@
 {
   "schemaVersion": 1,
-  "lastAttempt": "2026-12-16T12:40:12.445Z",
-  "lastAttemptDate": "2026-12-16",
+  "lastAttempt": "2026-12-17T07:30:17.303Z",
+  "lastAttemptDate": "2026-12-17",
   "outcome": "published",
-  "lastSuccessfulUpdate": "2026-12-16T12:40:12.445Z",
-  "lastSuccessfulDate": "2026-12-16",
-  "message": "Published 200 metadata-validated records (60 links live-checked).",
+  "lastSuccessfulUpdate": "2026-12-17T07:30:17.303Z",
+  "lastSuccessfulDate": "2026-12-17",
+  "message": "Published 90 metadata-validated records (60 links live-checked); 2 source(s) failed: europepmc, biorxiv.",
   "sources": [
     {
       "id": "pubmed",
       "name": "PubMed (NCBI E-utilities)",
       "status": "ok",
-      "fetched": 184,
-      "accepted": 99,
-      "rejected": 81,
-      "durationMs": 8486,
+      "fetched": 182,
+      "accepted": 82,
+      "rejected": 100,
+      "durationMs": 14771,
       "rejectReasons": {
-        "already-published": 12,
-        "not-biotech-relevant": 69
-      },
-      "capped": 4
+        "already-published": 50,
+        "not-biotech-relevant": 50
+      }
     },
     {
       "id": "europepmc",
       "name": "Europe PMC",
-      "status": "ok",
-      "fetched": 150,
-      "accepted": 50,
-      "rejected": 58,
-      "durationMs": 55902,
-      "rejectReasons": {
-        "not-biotech-relevant": 58
-      },
-      "capped": 10
+      "status": "failed",
+      "fetched": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "durationMs": 12108,
+      "error": "HTTP 503 for https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22CRISPR%22+OR+%22genome+editing%22+OR+%22base+editing%22+OR+%22prime+editing%22+OR+%22gene+therapy%22+OR+%22gene+regulation%22+OR+%22RNA+biology%22+OR+%22epigenetic+regulation%22+OR+%22chromatin%22+OR+%22microbiome%22+OR"
     },
     {
       "id": "biorxiv",
       "name": "bioRxiv",
-      "status": "ok",
-      "fetched": 316,
-      "accepted": 40,
-      "rejected": 242,
-      "durationMs": 334963,
-      "note": "stopped after 20 pages (600/803 postings scanned)",
-      "rejectReasons": {
-        "already-published": 15,
-        "not-biotech-relevant": 227
-      },
-      "capped": 34
+      "status": "failed",
+      "fetched": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "durationMs": 480000,
+      "error": "bioRxiv timed out after 480s"
     },
     {
       "id": "medrxiv",
       "name": "medRxiv",
       "status": "ok",
-      "fetched": 23,
+      "fetched": 40,
       "accepted": 2,
-      "rejected": 20,
-      "durationMs": 54438,
+      "rejected": 38,
+      "durationMs": 135753,
       "rejectReasons": {
-        "not-biotech-relevant": 20
-      },
-      "capped": 1
+        "already-published": 2,
+        "not-biotech-relevant": 36
+      }
     },
     {
       "id": "clinicaltrials",
       "name": "ClinicalTrials.gov",
       "status": "ok",
-      "fetched": 13,
-      "accepted": 7,
-      "rejected": 6,
-      "durationMs": 173,
+      "fetched": 11,
+      "accepted": 4,
+      "rejected": 7,
+      "durationMs": 275,
       "rejectReasons": {
-        "already-published": 6
+        "already-published": 7
       }
     },
     {
       "id": "fda",
       "name": "U.S. FDA (official RSS)",
       "status": "ok",
-      "fetched": 9,
-      "accepted": 1,
-      "rejected": 8,
-      "durationMs": 279,
+      "fetched": 12,
+      "accepted": 2,
+      "rejected": 10,
+      "durationMs": 338,
       "rejectReasons": {
-        "not-biotech-relevant": 8
+        "already-published": 1,
+        "not-biotech-relevant": 9
       }
     },
     {
@@ -91,11 +83,11 @@
       "name": "European Medicines Agency (official RSS)",
       "status": "ok",
       "fetched": 5,
-      "accepted": 1,
-      "rejected": 4,
-      "durationMs": 260,
+      "accepted": 0,
+      "rejected": 5,
+      "durationMs": 383,
       "rejectReasons": {
-        "already-published": 1,
+        "already-published": 2,
         "not-biotech-relevant": 3
       }
     },
@@ -121,6 +113,15 @@
     }
   ],
   "history": [
+    {
+      "at": "2026-12-17T07:30:17.303Z",
+      "outcome": "published",
+      "records": 90,
+      "failedSources": [
+        "europepmc",
+        "biorxiv"
+      ]
+    },
     {
       "at": "2026-12-16T12:40:12.445Z",
       "outcome": "published",
