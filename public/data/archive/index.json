@@ -1,7 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T07:30:17.303Z",
+  "updatedAt": "2026-12-18T06:53:53.830Z",
   "days": [
+    {
+      "date": "2026-12-18",
+      "total": 200,
+      "byEvidence": {
+        "PEER-REVIEWED": 103,
+        "REGULATORY UPDATE": 3,
+        "CLINICAL TRIAL": 5,
+        "PREPRINT": 89
+      },
+      "byCategory": {
+        "immunotechnology": 13,
+        "stem-cells-regenerative": 18,
+        "bioinformatics": 20,
+        "vaccines-diagnostics": 11,
+        "biomaterials-nanobiotech": 21,
+        "molecular-biology": 19,
+        "microbiology": 34,
+        "marine-biotech": 3,
+        "protein-engineering": 3,
+        "crispr-genetic-engineering": 26,
+        "biosensors": 5,
+        "food-biotech": 2,
+        "industrial-biotech": 3,
+        "pharma-biotech": 8,
+        "environmental-biotech": 2,
+        "agricultural-biotech": 2,
+        "ai-drug-discovery": 7,
+        "synthetic-biology": 1,
+        "bioprocess-engineering": 2
+      },
+      "briefing": "Today's top biotech story is “Red-Light-Recharged Persistent Luminescent Nanoparticles Strengthen Microalgae-Involved Tumor Radio-Photodynamic-Immunotherapy”, a peer-reviewed study, one of 200 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-17",
       "total": 90,
