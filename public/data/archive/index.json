@@ -1,7 +1,35 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T06:39:18.794Z",
+  "updatedAt": "2026-12-20T06:47:36.513Z",
   "days": [
+    {
+      "date": "2026-12-20",
+      "total": 131,
+      "byEvidence": {
+        "PEER-REVIEWED": 109,
+        "PREPRINT": 22
+      },
+      "byCategory": {
+        "bioprocess-engineering": 1,
+        "crispr-genetic-engineering": 17,
+        "immunotechnology": 21,
+        "stem-cells-regenerative": 14,
+        "ai-drug-discovery": 2,
+        "marine-biotech": 4,
+        "biomaterials-nanobiotech": 13,
+        "environmental-biotech": 3,
+        "microbiology": 14,
+        "molecular-biology": 16,
+        "vaccines-diagnostics": 7,
+        "bioinformatics": 7,
+        "food-biotech": 1,
+        "pharma-biotech": 3,
+        "biosensors": 5,
+        "industrial-biotech": 1,
+        "protein-engineering": 2
+      },
+      "briefing": "Today's top biotech story is “Scale-invariant continuous manufacturing of RNA-lipid nanoparticles through an integrated platform for…”, a peer-reviewed study, one of 131 new records today, most of them in immunotechnology."
+    },
     {
       "date": "2026-12-19",
       "total": 143,
