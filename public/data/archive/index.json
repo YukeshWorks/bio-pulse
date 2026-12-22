@@ -1,7 +1,36 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T07:32:43.201Z",
+  "updatedAt": "2026-12-22T07:42:45.284Z",
   "days": [
+    {
+      "date": "2026-12-22",
+      "total": 135,
+      "byEvidence": {
+        "PEER-REVIEWED": 77,
+        "CLINICAL TRIAL": 7,
+        "PREPRINT": 51
+      },
+      "byCategory": {
+        "microbiology": 18,
+        "immunotechnology": 19,
+        "molecular-biology": 16,
+        "stem-cells-regenerative": 6,
+        "bioinformatics": 8,
+        "vaccines-diagnostics": 10,
+        "biomaterials-nanobiotech": 13,
+        "protein-engineering": 2,
+        "crispr-genetic-engineering": 13,
+        "marine-biotech": 3,
+        "agricultural-biotech": 2,
+        "synthetic-biology": 4,
+        "environmental-biotech": 2,
+        "industrial-biotech": 6,
+        "pharma-biotech": 6,
+        "ai-drug-discovery": 6,
+        "food-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Isolation and characterization of bacteriophage TIETA with antibiofilm activity and biocontrol…”, a peer-reviewed study, one of 135 new records today, most of them in immunotechnology."
+    },
     {
       "date": "2026-12-21",
       "total": 63,
