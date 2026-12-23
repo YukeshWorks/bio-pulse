@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T07:42:45.284Z",
+  "updatedAt": "2026-12-23T07:31:32.451Z",
   "days": [
+    {
+      "date": "2026-12-23",
+      "total": 153,
+      "byEvidence": {
+        "PEER-REVIEWED": 120,
+        "REGULATORY UPDATE": 1,
+        "CLINICAL TRIAL": 8,
+        "PREPRINT": 24
+      },
+      "byCategory": {
+        "biosensors": 4,
+        "microbiology": 25,
+        "bioinformatics": 10,
+        "crispr-genetic-engineering": 13,
+        "biomaterials-nanobiotech": 16,
+        "stem-cells-regenerative": 13,
+        "molecular-biology": 13,
+        "synthetic-biology": 3,
+        "immunotechnology": 19,
+        "vaccines-diagnostics": 10,
+        "bioprocess-engineering": 3,
+        "ai-drug-discovery": 1,
+        "food-biotech": 3,
+        "marine-biotech": 4,
+        "environmental-biotech": 2,
+        "pharma-biotech": 11,
+        "industrial-biotech": 2,
+        "protein-engineering": 1
+      },
+      "briefing": "Today's top biotech story is “Electrospun Nanofiber Biosensors for Infection Diagnostics: A Systematic Review of Design…”, a peer-reviewed study, one of 153 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-22",
       "total": 135,
