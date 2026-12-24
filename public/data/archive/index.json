@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T07:31:32.451Z",
+  "updatedAt": "2026-12-24T07:38:30.875Z",
   "days": [
+    {
+      "date": "2026-12-24",
+      "total": 120,
+      "byEvidence": {
+        "PEER-REVIEWED": 109,
+        "PREPRINT": 11
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 21,
+        "biosensors": 3,
+        "microbiology": 21,
+        "stem-cells-regenerative": 16,
+        "industrial-biotech": 2,
+        "biomaterials-nanobiotech": 17,
+        "immunotechnology": 9,
+        "molecular-biology": 8,
+        "bioinformatics": 7,
+        "bioprocess-engineering": 2,
+        "pharma-biotech": 4,
+        "vaccines-diagnostics": 3,
+        "protein-engineering": 1,
+        "food-biotech": 4,
+        "ai-drug-discovery": 2
+      },
+      "briefing": "Today's top biotech story is “Nanoparticle-Based Biosensor Integrated with Sealed-Tube RT-RPA-CRISPR/Cas12a for Sensitive…”, a peer-reviewed study, one of 120 new records today, most of them in genetic engineering & CRISPR."
+    },
     {
       "date": "2026-12-23",
       "total": 153,
