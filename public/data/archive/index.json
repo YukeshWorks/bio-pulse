@@ -1,7 +1,36 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T07:38:30.875Z",
+  "updatedAt": "2026-12-25T07:50:34.445Z",
   "days": [
+    {
+      "date": "2026-12-25",
+      "total": 183,
+      "byEvidence": {
+        "PEER-REVIEWED": 132,
+        "PREPRINT": 51
+      },
+      "byCategory": {
+        "bioinformatics": 18,
+        "industrial-biotech": 3,
+        "immunotechnology": 16,
+        "microbiology": 31,
+        "biomaterials-nanobiotech": 28,
+        "marine-biotech": 6,
+        "crispr-genetic-engineering": 12,
+        "stem-cells-regenerative": 16,
+        "molecular-biology": 17,
+        "pharma-biotech": 2,
+        "ai-drug-discovery": 3,
+        "biosensors": 9,
+        "synthetic-biology": 3,
+        "vaccines-diagnostics": 12,
+        "protein-engineering": 1,
+        "food-biotech": 3,
+        "bioprocess-engineering": 2,
+        "environmental-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “The single-cell transcriptomic and chromatin accessibility landscape of primate organogenesis in…”, a peer-reviewed study, one of 183 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-24",
       "total": 120,
