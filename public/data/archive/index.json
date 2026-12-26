@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T07:50:34.445Z",
+  "updatedAt": "2026-12-26T07:31:41.406Z",
   "days": [
+    {
+      "date": "2026-12-26",
+      "total": 112,
+      "byEvidence": {
+        "PEER-REVIEWED": 87,
+        "PREPRINT": 25
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 22,
+        "immunotechnology": 13,
+        "stem-cells-regenerative": 11,
+        "vaccines-diagnostics": 11,
+        "bioinformatics": 9,
+        "microbiology": 19,
+        "molecular-biology": 9,
+        "biomaterials-nanobiotech": 9,
+        "biosensors": 1,
+        "synthetic-biology": 1,
+        "marine-biotech": 1,
+        "pharma-biotech": 1,
+        "ai-drug-discovery": 2,
+        "protein-engineering": 1,
+        "industrial-biotech": 2
+      },
+      "briefing": "Today's top biotech story is “A pair of ARFs modulate soil microbiome assembly…”, a peer-reviewed study, one of 112 new records today, most of them in genetic engineering & CRISPR."
+    },
     {
       "date": "2026-12-25",
       "total": 183,
