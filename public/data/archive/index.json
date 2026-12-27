@@ -1,7 +1,32 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T07:31:41.406Z",
+  "updatedAt": "2026-12-27T07:30:17.019Z",
   "days": [
+    {
+      "date": "2026-12-27",
+      "total": 87,
+      "byEvidence": {
+        "PEER-REVIEWED": 78,
+        "PREPRINT": 9
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 16,
+        "environmental-biotech": 2,
+        "vaccines-diagnostics": 3,
+        "molecular-biology": 7,
+        "immunotechnology": 14,
+        "biosensors": 3,
+        "microbiology": 14,
+        "bioinformatics": 7,
+        "biomaterials-nanobiotech": 10,
+        "protein-engineering": 2,
+        "synthetic-biology": 2,
+        "food-biotech": 2,
+        "pharma-biotech": 1,
+        "stem-cells-regenerative": 4
+      },
+      "briefing": "Today's top biotech story is “Phage-Mediated Multivalent Activator Amplification Enables Ultrasensitive CRISPR-Cas12a Detection…”, a peer-reviewed study, one of 87 new records today, most of them in genetic engineering & CRISPR."
+    },
     {
       "date": "2026-12-26",
       "total": 112,
