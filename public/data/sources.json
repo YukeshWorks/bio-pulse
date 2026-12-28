@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T07:30:17.019Z",
+  "updatedAt": "2026-12-28T08:29:28.646Z",
   "sources": [
     {
       "id": "pubmed",
@@ -21,13 +21,13 @@
         "id": "pubmed",
         "name": "PubMed (NCBI E-utilities)",
         "status": "ok",
-        "fetched": 128,
-        "accepted": 63,
-        "rejected": 65,
-        "durationMs": 9917,
+        "fetched": 115,
+        "accepted": 32,
+        "rejected": 83,
+        "durationMs": 7902,
         "rejectReasons": {
-          "already-published": 26,
-          "not-biotech-relevant": 39
+          "already-published": 42,
+          "not-biotech-relevant": 41
         }
       }
     },
@@ -50,12 +50,12 @@
         "id": "europepmc",
         "name": "Europe PMC",
         "status": "ok",
-        "fetched": 107,
-        "accepted": 15,
-        "rejected": 48,
-        "durationMs": 1881,
+        "fetched": 99,
+        "accepted": 4,
+        "rejected": 39,
+        "durationMs": 7258,
         "rejectReasons": {
-          "already-published": 15,
+          "already-published": 6,
           "not-biotech-relevant": 33
         }
       }
@@ -78,13 +78,13 @@
         "id": "biorxiv",
         "name": "bioRxiv",
         "status": "ok",
-        "fetched": 47,
-        "accepted": 9,
-        "rejected": 38,
-        "durationMs": 12329,
+        "fetched": 34,
+        "accepted": 3,
+        "rejected": 31,
+        "durationMs": 16713,
         "rejectReasons": {
-          "already-published": 7,
-          "not-biotech-relevant": 31
+          "already-published": 9,
+          "not-biotech-relevant": 22
         }
       }
     },
@@ -106,13 +106,12 @@
         "id": "medrxiv",
         "name": "medRxiv",
         "status": "ok",
-        "fetched": 19,
+        "fetched": 1,
         "accepted": 0,
-        "rejected": 19,
-        "durationMs": 2578,
+        "rejected": 1,
+        "durationMs": 851,
         "rejectReasons": {
-          "already-published": 6,
-          "not-biotech-relevant": 13
+          "not-biotech-relevant": 1
         }
       }
     },
@@ -137,7 +136,7 @@
         "fetched": 0,
         "accepted": 0,
         "rejected": 0,
-        "durationMs": 270
+        "durationMs": 238
       }
     },
     {
@@ -157,11 +156,14 @@
       "lastStatus": {
         "id": "fda",
         "name": "U.S. FDA (official RSS)",
-        "status": "empty",
-        "fetched": 0,
+        "status": "ok",
+        "fetched": 1,
         "accepted": 0,
-        "rejected": 0,
-        "durationMs": 404
+        "rejected": 1,
+        "durationMs": 356,
+        "rejectReasons": {
+          "not-biotech-relevant": 1
+        }
       }
     },
     {
@@ -185,7 +187,7 @@
         "fetched": 0,
         "accepted": 0,
         "rejected": 0,
-        "durationMs": 1053
+        "durationMs": 687
       }
     },
     {

@@ -1,7 +1,32 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T07:30:17.019Z",
+  "updatedAt": "2026-12-28T08:29:28.646Z",
   "days": [
+    {
+      "date": "2026-12-28",
+      "total": 39,
+      "byEvidence": {
+        "PEER-REVIEWED": 36,
+        "PREPRINT": 3
+      },
+      "byCategory": {
+        "microbiology": 6,
+        "environmental-biotech": 1,
+        "crispr-genetic-engineering": 6,
+        "molecular-biology": 2,
+        "marine-biotech": 2,
+        "biosensors": 3,
+        "bioinformatics": 3,
+        "biomaterials-nanobiotech": 6,
+        "food-biotech": 1,
+        "stem-cells-regenerative": 3,
+        "immunotechnology": 3,
+        "vaccines-diagnostics": 1,
+        "ai-drug-discovery": 1,
+        "agricultural-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Non-Escherichia coli carbapenem-resistant Gram-negative bacteria from urinary tract infections in Yogyakarta…”, a peer-reviewed study, one of 39 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-27",
       "total": 87,
