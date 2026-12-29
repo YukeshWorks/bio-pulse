@@ -1,7 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T08:29:28.646Z",
+  "updatedAt": "2026-12-29T08:36:17.456Z",
   "days": [
+    {
+      "date": "2026-12-29",
+      "total": 200,
+      "byEvidence": {
+        "PEER-REVIEWED": 107,
+        "CLINICAL TRIAL": 35,
+        "PREPRINT": 58
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 19,
+        "microbiology": 22,
+        "bioinformatics": 13,
+        "biomaterials-nanobiotech": 24,
+        "immunotechnology": 22,
+        "stem-cells-regenerative": 17,
+        "molecular-biology": 22,
+        "vaccines-diagnostics": 12,
+        "pharma-biotech": 30,
+        "bioprocess-engineering": 2,
+        "protein-engineering": 1,
+        "ai-drug-discovery": 5,
+        "industrial-biotech": 1,
+        "marine-biotech": 1,
+        "agricultural-biotech": 1,
+        "synthetic-biology": 2,
+        "biosensors": 3,
+        "environmental-biotech": 1,
+        "food-biotech": 2
+      },
+      "briefing": "Today's top biotech story is “Deep-CAMERA: A Deep Learning-Integrated, CRISPR/Cas12a-Activated Multimodal Biosensor for the Rapid…”, a peer-reviewed study, one of 200 new records today, most of them in pharmaceutical biotechnology."
+    },
     {
       "date": "2026-12-28",
       "total": 39,
