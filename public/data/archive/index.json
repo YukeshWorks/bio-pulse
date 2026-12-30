@@ -1,7 +1,37 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T08:36:17.456Z",
+  "updatedAt": "2026-12-30T08:10:35.240Z",
   "days": [
+    {
+      "date": "2026-12-30",
+      "total": 199,
+      "byEvidence": {
+        "PEER-REVIEWED": 123,
+        "REGULATORY UPDATE": 1,
+        "PREPRINT": 73,
+        "CLINICAL TRIAL": 2
+      },
+      "byCategory": {
+        "biomaterials-nanobiotech": 29,
+        "microbiology": 27,
+        "immunotechnology": 21,
+        "stem-cells-regenerative": 18,
+        "bioprocess-engineering": 3,
+        "crispr-genetic-engineering": 12,
+        "molecular-biology": 29,
+        "ai-drug-discovery": 5,
+        "industrial-biotech": 3,
+        "bioinformatics": 14,
+        "environmental-biotech": 4,
+        "vaccines-diagnostics": 15,
+        "biosensors": 6,
+        "food-biotech": 4,
+        "pharma-biotech": 3,
+        "protein-engineering": 4,
+        "synthetic-biology": 2
+      },
+      "briefing": "Today's top biotech story is “Resorbable biomaterials in otolaryngology and craniomaxillofacial surgery: current applications…”, a peer-reviewed study, one of 199 new records today, most of them in biomaterials & nanobiotechnology."
+    },
     {
       "date": "2026-12-29",
       "total": 200,
