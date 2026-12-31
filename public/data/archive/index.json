@@ -1,7 +1,36 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T08:10:35.240Z",
+  "updatedAt": "2026-12-31T08:12:56.231Z",
   "days": [
+    {
+      "date": "2026-12-31",
+      "total": 163,
+      "byEvidence": {
+        "PEER-REVIEWED": 79,
+        "PREPRINT": 84
+      },
+      "byCategory": {
+        "vaccines-diagnostics": 9,
+        "biomaterials-nanobiotech": 12,
+        "ai-drug-discovery": 9,
+        "marine-biotech": 2,
+        "environmental-biotech": 2,
+        "immunotechnology": 17,
+        "microbiology": 25,
+        "stem-cells-regenerative": 21,
+        "molecular-biology": 22,
+        "bioinformatics": 11,
+        "crispr-genetic-engineering": 11,
+        "bioprocess-engineering": 4,
+        "industrial-biotech": 1,
+        "pharma-biotech": 4,
+        "food-biotech": 6,
+        "biosensors": 2,
+        "protein-engineering": 2,
+        "synthetic-biology": 3
+      },
+      "briefing": "Today's top biotech story is “CRISPR/Cas10-Integrated Graphene Field-Effect Transistor Microfluidic Platform for Amplification-Free Point-of-Care miRNA Detection…”, a peer-reviewed study, one of 163 new records today, most of them in microbiology."
+    },
     {
       "date": "2026-12-30",
       "total": 199,
