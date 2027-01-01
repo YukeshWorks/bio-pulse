@@ -1,7 +1,35 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T08:12:56.231Z",
+  "updatedAt": "2027-01-01T08:40:05.896Z",
   "days": [
+    {
+      "date": "2027-01-01",
+      "total": 135,
+      "byEvidence": {
+        "PEER-REVIEWED": 106,
+        "PREPRINT": 29
+      },
+      "byCategory": {
+        "ai-drug-discovery": 4,
+        "stem-cells-regenerative": 12,
+        "immunotechnology": 14,
+        "biomaterials-nanobiotech": 18,
+        "bioinformatics": 9,
+        "microbiology": 16,
+        "molecular-biology": 20,
+        "agricultural-biotech": 1,
+        "food-biotech": 7,
+        "crispr-genetic-engineering": 13,
+        "vaccines-diagnostics": 5,
+        "biosensors": 2,
+        "protein-engineering": 4,
+        "pharma-biotech": 4,
+        "environmental-biotech": 2,
+        "marine-biotech": 2,
+        "synthetic-biology": 2
+      },
+      "briefing": "Today's top biotech story is “Identifying Influential Biomarkers of Colorectal Cancer Using Bioinformatics and Machine…”, a peer-reviewed study, one of 135 new records today, most of them in molecular biology."
+    },
     {
       "date": "2026-12-31",
       "total": 163,
