@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "lastAttempt": "2027-01-01T08:40:05.896Z",
-  "lastAttemptDate": "2027-01-01",
+  "lastAttempt": "2027-01-02T07:59:47.451Z",
+  "lastAttemptDate": "2027-01-02",
   "outcome": "published",
-  "lastSuccessfulUpdate": "2027-01-01T08:40:05.896Z",
-  "lastSuccessfulDate": "2027-01-01",
-  "message": "Published 135 metadata-validated records (60 links live-checked).",
+  "lastSuccessfulUpdate": "2027-01-02T07:59:47.451Z",
+  "lastSuccessfulDate": "2027-01-02",
+  "message": "Published 61 metadata-validated records (60 links live-checked).",
   "sources": [
     {
       "id": "pubmed",
       "name": "PubMed (NCBI E-utilities)",
       "status": "ok",
-      "fetched": 168,
-      "accepted": 62,
-      "rejected": 105,
-      "durationMs": 8649,
+      "fetched": 154,
+      "accepted": 31,
+      "rejected": 123,
+      "durationMs": 8921,
       "rejectReasons": {
-        "already-published": 32,
-        "not-biotech-relevant": 73
+        "already-published": 51,
+        "not-biotech-relevant": 72
       }
     },
     {
@@ -25,38 +25,38 @@
       "name": "Europe PMC",
       "status": "ok",
       "fetched": 150,
-      "accepted": 45,
-      "rejected": 100,
-      "durationMs": 3830,
+      "accepted": 14,
+      "rejected": 126,
+      "durationMs": 1556,
       "rejectReasons": {
-        "already-published": 12,
-        "not-biotech-relevant": 88
+        "already-published": 28,
+        "not-biotech-relevant": 98
       }
     },
     {
       "id": "biorxiv",
       "name": "bioRxiv",
       "status": "ok",
-      "fetched": 369,
-      "accepted": 25,
-      "rejected": 344,
-      "durationMs": 424843,
+      "fetched": 184,
+      "accepted": 16,
+      "rejected": 168,
+      "durationMs": 11607,
       "rejectReasons": {
-        "already-published": 65,
-        "not-biotech-relevant": 279
+        "already-published": 24,
+        "not-biotech-relevant": 144
       }
     },
     {
       "id": "medrxiv",
       "name": "medRxiv",
       "status": "ok",
-      "fetched": 23,
-      "accepted": 3,
-      "rejected": 20,
-      "durationMs": 59369,
+      "fetched": 9,
+      "accepted": 0,
+      "rejected": 9,
+      "durationMs": 1031,
       "rejectReasons": {
-        "already-published": 4,
-        "not-biotech-relevant": 16
+        "already-published": 3,
+        "not-biotech-relevant": 6
       }
     },
     {
@@ -66,20 +66,18 @@
       "fetched": 0,
       "accepted": 0,
       "rejected": 0,
-      "durationMs": 224
+      "durationMs": 210
     },
     {
       "id": "fda",
       "name": "U.S. FDA (official RSS)",
       "status": "ok",
-      "fetched": 7,
+      "fetched": 2,
       "accepted": 0,
-      "rejected": 7,
-      "durationMs": 285,
+      "rejected": 2,
+      "durationMs": 310,
       "rejectReasons": {
-        "missing-title": 1,
-        "already-published": 1,
-        "not-biotech-relevant": 5
+        "not-biotech-relevant": 2
       }
     },
     {
@@ -89,7 +87,7 @@
       "fetched": 0,
       "accepted": 0,
       "rejected": 0,
-      "durationMs": 918
+      "durationMs": 478
     },
     {
       "id": "epo",
@@ -113,6 +111,12 @@
     }
   ],
   "history": [
+    {
+      "at": "2027-01-02T07:59:47.451Z",
+      "outcome": "published",
+      "records": 61,
+      "failedSources": []
+    },
     {
       "at": "2027-01-01T08:40:05.896Z",
       "outcome": "published",

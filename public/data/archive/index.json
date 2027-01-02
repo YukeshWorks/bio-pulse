@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T08:40:05.896Z",
+  "updatedAt": "2027-01-02T07:59:47.451Z",
   "days": [
+    {
+      "date": "2027-01-02",
+      "total": 61,
+      "byEvidence": {
+        "PEER-REVIEWED": 41,
+        "PREPRINT": 20
+      },
+      "byCategory": {
+        "crispr-genetic-engineering": 8,
+        "immunotechnology": 5,
+        "microbiology": 10,
+        "biosensors": 3,
+        "biomaterials-nanobiotech": 7,
+        "bioinformatics": 6,
+        "food-biotech": 3,
+        "bioprocess-engineering": 1,
+        "vaccines-diagnostics": 4,
+        "stem-cells-regenerative": 3,
+        "synthetic-biology": 1,
+        "agricultural-biotech": 1,
+        "molecular-biology": 7,
+        "ai-drug-discovery": 1,
+        "industrial-biotech": 1
+      },
+      "briefing": "Today's top biotech story is “Aptamer-Regulated Complementary DNA Strand Release Drives CHA-CRISPR/Cas12a Cascade Amplification for ECL/FL…”, a peer-reviewed study, one of 61 new records today, most of them in microbiology."
+    },
     {
       "date": "2027-01-01",
       "total": 135,
